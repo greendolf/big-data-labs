@@ -1,0 +1,6 @@
+{
+  "sample_rows": 1000,
+  "max_abs_probability_difference": 3.91961364248905e-06,
+  "tolerance": 1e-05,
+  "passed": true
+}

@@ -1,0 +1,11 @@
+{
+  "experiment": "first input feature multiplied by 3 on 1200 replay events",
+  "reference_count": 1000,
+  "observation_count": 1000,
+  "psi_observed": 5.509536649799671,
+  "threshold": 0.2,
+  "prometheus_alert": "Lab5DataDrift",
+  "observed_state": "firing",
+  "rule_evaluation_interval_seconds": 5,
+  "for_seconds": 15
+}

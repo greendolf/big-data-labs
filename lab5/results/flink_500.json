@@ -1,0 +1,15 @@
+{
+  "run_id": "f54fee915fd04cbb9b2ee621e2e93acf",
+  "expected": 2000,
+  "received_unique": 2000,
+  "missing": 0,
+  "p50_ms": 3.0,
+  "p95_ms": 5.0,
+  "p99_ms": 7.0,
+  "required_p99_ms": 25,
+  "latency_gate_passed": true,
+  "fpr": 0.0010706638115631692,
+  "measurement": "producer timestamp before send to Redis server TIME in atomic result write; same host clock",
+  "late_output_total": 20,
+  "dlq_total": 6
+}

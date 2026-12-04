@@ -1,0 +1,81 @@
+services:
+  kafka:
+    image: redpandadata/redpanda:v24.3.8
+    command: [redpanda, start, --overprovisioned, --smp, '1', --memory, 512M, --reserve-memory, 0M, --node-id, '0', --check=false, --kafka-addr, '0.0.0.0:9092', --advertise-kafka-addr, 'kafka:9092']
+    volumes: ['lab5-kafka:/var/lib/redpanda/data']
+    healthcheck:
+      test: [CMD-SHELL, 'rpk cluster health | grep -q "Healthy:.*true"']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  topic-init:
+    image: redpandadata/redpanda:v24.3.8
+    entrypoint: [sh, -c]
+    command: ['rpk topic create lab5-fast-v1 -X brokers=kafka:9092 --partitions 1 --replicas 1 || rpk topic describe lab5-fast-v1 -X brokers=kafka:9092']
+    depends_on:
+      kafka: {condition: service_healthy}
+  redis:
+    image: redis:7.4-alpine
+    command: [redis-server, --appendonly, 'yes']
+    volumes: ['lab5-redis:/data']
+  spark:
+    profiles: ['spark']
+    build: .
+    depends_on:
+      kafka: {condition: service_healthy}
+      redis: {condition: service_started}
+    volumes: ['lab5-input:/input', 'lab5-runtime:/work/runtime']
+    ports: ['4040:4040', '8000:8000']
+    command: [bash, /work/app/start.sh]
+  jobmanager:
+    image: lab5-flink:latest
+    build: ./flink
+    command: [standalone-job, --job-classname, lab5.StreamingFraud]
+    depends_on:
+      kafka: {condition: service_healthy}
+      redis: {condition: service_started}
+      topic-init: {condition: service_completed_successfully}
+    ports: ['8081:8081']
+    volumes: ['lab5-checkpoints:/opt/flink/checkpoints']
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: 768m
+        parallelism.default: 1
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: 9249
+  taskmanager:
+    image: lab5-flink:latest
+    command: taskmanager
+    depends_on: [jobmanager]
+    volumes: ['lab5-checkpoints:/opt/flink/checkpoints']
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.memory.process.size: 1536m
+        taskmanager.numberOfTaskSlots: 2
+        metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+        metrics.reporter.prom.port: 9250
+  monitor:
+    image: lab5-spark:latest
+    build: .
+    depends_on: [redis]
+    volumes: ['lab5-runtime:/work/runtime']
+    command: [python3, /work/app/monitor_flink.py]
+  load-generator:
+    image: lab5-spark:latest
+    depends_on: [jobmanager, redis]
+    command: [python3, /work/app/generate_when_ready.py]
+  prometheus:
+    build: {context: ./monitoring, dockerfile: Dockerfile.prometheus}
+    ports: ['9090:9090']
+  grafana:
+    build: {context: ./monitoring, dockerfile: Dockerfile.grafana}
+    ports: ['3000:3000']
+    environment: [GF_AUTH_ANONYMOUS_ENABLED=true, GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer]
+volumes:
+  lab5-kafka:
+  lab5-input:
+  lab5-runtime:
+  lab5-checkpoints:
+  lab5-redis:

@@ -1,0 +1,3 @@
+# Re-resolve the Docker service name after a container restart.
+networkaddress.cache.ttl=1
+networkaddress.cache.negative.ttl=0

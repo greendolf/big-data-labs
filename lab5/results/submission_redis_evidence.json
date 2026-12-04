@@ -1,0 +1,18 @@
+{
+  "restart_command": "Redis restart exit=0 from 2026-12-04T10:45:13.7164406Z to 2026-12-04T10:45:16.9691529Z",
+  "producer": {
+    "invalid": 2,
+    "wall_seconds": 24.0017111,
+    "late": 10,
+    "count": 6000,
+    "rate": 250,
+    "run_id": "a1f0334ab8ae41e5ac06fc8c0caf72f3"
+  },
+  "flink_job_restarts": [
+    "jobmanager-1  | 2026-12-04 10:45:16,562 INFO  org.apache.flink.runtime.executiongraph.ExecutionGraph       [] - Job Lab5 event-time fraud detection (ff07d47567506f21b754287bdbac8be9) switched from state RUNNING to RESTARTING.",
+    "jobmanager-1  | 2026-12-04 10:45:19,578 INFO  org.apache.flink.runtime.checkpoint.CheckpointCoordinator    [] - Restoring job ff07d47567506f21b754287bdbac8be9 from Checkpoint 17 @ 1796381112919 for ff07d47567506f21b754287bdbac8be9 located at file:/opt/flink/checkpoints/ff07d47567506f21b754287bdbac8be9/chk-17."
+  ],
+  "retry_logs": [
+    "taskmanager-1  | 2026-12-04 10:45:14,461 WARN  lab5.StreamingFraud                                          [] - Redis reconnect in 50 ms: java.net.SocketTimeoutException: Read timed out"
+  ]
+}

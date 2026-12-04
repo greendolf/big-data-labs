@@ -1,0 +1,14 @@
+{
+  "run_id": "33d3448901014371b2be2ec39ac1ea76",
+  "expected": 1000,
+  "received_unique": 1000,
+  "missing": 0,
+  "p50_ms": 505.0,
+  "p95_ms": 1071.1,
+  "p99_ms": 1150.02,
+  "required_p99_ms": 25,
+  "latency_gate_passed": false,
+  "late_records": 10,
+  "fpr": 0.0021253985122210413,
+  "dlq_total": 4
+}

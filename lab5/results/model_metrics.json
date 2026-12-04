@@ -1,0 +1,21 @@
+{
+  "model_version": "logistic-v1",
+  "features": [
+    "MI_dir_L0.1_weight",
+    "MI_dir_L0.1_mean",
+    "MI_dir_L0.1_variance",
+    "H_L0.1_weight",
+    "H_L0.1_mean",
+    "H_L0.1_variance"
+  ],
+  "train_rows": 98181,
+  "test_rows": 34319,
+  "auc": 0.9985861073254887,
+  "fpr": 0.001421711108302793,
+  "fp": 45,
+  "tn": 31607,
+  "fn": 885,
+  "tp": 1782,
+  "source": "lab4/events.parquet",
+  "split": "replay event_time 2026-11-01 18:00:00"
+}

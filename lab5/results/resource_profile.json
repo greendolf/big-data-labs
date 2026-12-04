@@ -1,0 +1,13 @@
+{
+  "scenario": "single docker stats snapshot during 15000-event run at 500 unique events/s",
+  "run_id": "1631a5763c67459fa1bc2a225760a72e",
+  "docker_vm_memory_gib": 3.88,
+  "containers": {
+    "jobmanager": {"cpu_percent": 1.91, "ram_mib": 561.9},
+    "taskmanager": {"cpu_percent": 31.37, "ram_mib": 843.8},
+    "kafka": {"cpu_percent": 21.12, "ram_mib": 184.9},
+    "redis": {"cpu_percent": 9.10, "ram_mib": 23.56},
+    "monitor": {"cpu_percent": 0.15, "ram_mib": 48.39}
+  },
+  "limitation": "one point in time, not peak or total energy consumption"
+}

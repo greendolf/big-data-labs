@@ -1,0 +1,14 @@
+{
+  "run_id": "feb72b1be6ff4901988ec59781c7e823",
+  "expected": 2000,
+  "received_unique": 2000,
+  "missing": 0,
+  "p50_ms": 1229.5,
+  "p95_ms": 2549.05,
+  "p99_ms": 2628.01,
+  "required_p99_ms": 25,
+  "latency_gate_passed": false,
+  "late_records": 20,
+  "fpr": 0.0010706638115631692,
+  "dlq_total": 8
+}
