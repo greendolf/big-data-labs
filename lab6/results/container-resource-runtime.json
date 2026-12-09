@@ -1,0 +1,22 @@
+{
+  "captured_utc": "2026-12-09T08:23:30.7311463Z",
+  "source": "clean Compose k3s volume, lab6/flink TaskManager",
+  "requests": {
+    "cpu": "1",
+    "memory": "1Gi"
+  },
+  "limits": {
+    "cpu": "1",
+    "memory": "1Gi"
+  },
+  "cgroup": {
+    "cpu_max": "100000 100000",
+    "memory_max_bytes": 1073741824
+  },
+  "jvm": {
+    "effective_cpu_count": 1,
+    "use_container_support": true,
+    "max_heap_bytes": 268435456
+  },
+  "result": "JVM sees cgroup v2 CPU and memory limits."
+}

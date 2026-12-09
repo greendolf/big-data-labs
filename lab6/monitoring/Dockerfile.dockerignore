@@ -1,0 +1,11 @@
+**
+!lab5/
+!lab5/app/
+!lab5/app/drift.py
+!lab5/flink/
+!lab5/flink/models/
+!lab5/flink/models/model_metrics.json
+!lab5/flink/models/replay.jsonl
+!lab6/
+!lab6/monitoring/
+!lab6/monitoring/monitor.py

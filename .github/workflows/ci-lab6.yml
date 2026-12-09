@@ -1,0 +1,23 @@
+name: Lab6 CI
+on:
+  push:
+    paths: ['lab6/**', 'lab5/flink/models/**', '.github/workflows/ci-lab6.yml']
+  pull_request:
+    paths: ['lab6/**', 'lab5/flink/models/**', '.github/workflows/ci-lab6.yml']
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install 'PyYAML==6.0.2'
+      - run: python -m unittest discover -s lab6/tests -p 'test_*.py' -v
+      - run: python lab6/tests/validate_manifests.py
+      - run: python lab6/metrics.py lab6/results/inference-normal.log --inference-file lab6/results/inference-normal.json
+      - run: python lab6/metrics.py lab6/results/inference-peak.log --inference-file lab6/results/inference-peak.json
+      - run: python lab6/tests/check_requirements.py
+      - run: docker build -f lab6/runner/Dockerfile -t lab6-runner:ci .
+      - run: docker run --rm lab6-runner:ci --help

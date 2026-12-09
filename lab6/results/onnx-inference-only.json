@@ -1,0 +1,9 @@
+{
+  "metric": "onnxruntime_only_ms",
+  "n": 10000,
+  "p50_ms": 0.0062,
+  "p95_ms": 0.0126,
+  "p99_ms": 0.01960100000000002,
+  "model_sha256": "513cc4a5d4253b20487ac41f49964d4f66f580f23dff08a2a8b05f5cd23180cb",
+  "scope": "single-process model inference only; not Flink stage or end-to-end"
+}

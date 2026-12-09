@@ -1,0 +1,10 @@
+﻿{
+  "run_id": "1162956a6e3544578ca8fc6231cfbdca",
+  "count": 5000,
+  "missing": 0,
+  "p50_ms": 0.0465,
+  "p95_ms": 0.1195,
+  "p99_ms": 0.183,
+  "max_ms": 0.7397,
+  "definition": "System.nanoTime around ONNX tensor creation, model.run, result extraction and close inside Flink; excludes Kafka and Redis"
+}

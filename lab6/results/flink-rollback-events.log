@@ -1,0 +1,72 @@
+3m38s       Normal    Scheduled           pod/fraud-stream-588566f88f-vvdz5                     Successfully assigned lab6/fraud-stream-588566f88f-vvdz5 to lab6-k3s
+23s         Normal    Scheduled           pod/fraud-stream-taskmanager-1-1                      Successfully assigned lab6/fraud-stream-taskmanager-1-1 to lab6-k3s
+2m18s       Normal    Scheduled           pod/fraud-stream-795995b9b4-7p7pw                     Successfully assigned lab6/fraud-stream-795995b9b4-7p7pw to lab6-k3s
+6h17m       Normal    Scheduled           pod/fraud-stream-taskmanager-1-2                      Successfully assigned lab6/fraud-stream-taskmanager-1-2 to lab6-k3s
+6h18m       Warning   FailedScheduling    pod/fraud-stream-taskmanager-1-2                      0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+3m13s       Normal    Scheduled           pod/fraud-stream-taskmanager-1-1                      Successfully assigned lab6/fraud-stream-taskmanager-1-1 to lab6-k3s
+11m         Normal    Scheduled           pod/fraud-stream-taskmanager-2-1                      Successfully assigned lab6/fraud-stream-taskmanager-2-1 to lab6-k3s
+46s         Normal    Scheduled           pod/fraud-stream-795995b9b4-s6tvt                     Successfully assigned lab6/fraud-stream-795995b9b4-s6tvt to lab6-k3s
+6h18m       Normal    Killing             pod/fraud-stream-taskmanager-1-1                      Stopping container flink-main-container
+6h18m       Normal    JobStatusChanged    flinkdeployment/fraud-stream                          Job status changed from RUNNING to CREATED
+6h17m       Normal    Started             pod/fraud-stream-taskmanager-1-2                      Started container flink-main-container
+6h17m       Normal    Created             pod/fraud-stream-taskmanager-1-2                      Created container flink-main-container
+6h17m       Normal    Pulled              pod/fraud-stream-taskmanager-1-2                      Container image "lab5-flink:latest" already present on machine
+6h17m       Normal    JobStatusChanged    flinkdeployment/fraud-stream                          Job status changed from CREATED to RUNNING
+11m         Normal    Pulled              pod/fraud-stream-5778b55fd8-48m89                     Container image "lab5-flink:latest" already present on machine
+11m         Normal    SandboxChanged      pod/fraud-stream-5778b55fd8-48m89                     Pod sandbox changed, it will be killed and re-created.
+11m         Normal    Created             pod/fraud-stream-5778b55fd8-48m89                     Created container flink-main-container
+11m         Normal    Started             pod/fraud-stream-5778b55fd8-48m89                     Started container flink-main-container
+11m         Warning   Unhealthy           pod/fraud-stream-5778b55fd8-48m89                     Startup probe failed: Get "http://10.42.0.84:8081/config": dial tcp 10.42.0.84:8081: connect: connection refused
+11m         Warning   Unhealthy           pod/fraud-stream-5778b55fd8-48m89                     Startup probe failed: Get "http://10.42.0.84:8081/config": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+11m         Warning   Missing             flinkdeployment/fraud-stream                          Job Not Found
+11m         Normal    Started             pod/fraud-stream-taskmanager-2-1                      Started container flink-main-container
+11m         Normal    Created             pod/fraud-stream-taskmanager-2-1                      Created container flink-main-container
+11m         Normal    Pulled              pod/fraud-stream-taskmanager-2-1                      Container image "lab5-flink:latest" already present on machine
+3m50s       Warning   ValidationError     flinkdeployment/fraud-stream                          Checkpoint directory[state.checkpoints.dir] must be defined for last-state and savepoint upgrade modes
+3m42s       Normal    SpecChanged         flinkdeployment/fraud-stream                          UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.upgradeMode : stateless -> savepoint, flinkConfiguration.kubernetes.operator.deployment.rollback.enabled : null -> true, flinkConfiguration.high-availability.type : null -> kubernetes, flinkConfiguration.state.savepoints.dir : null -> file:///opt/flink/checkpoints/savepoints, flinkConfiguration.high-availability.storageDir : null -> file:///opt/flink/checkpoints/ha, flinkConfiguration.kubernetes.operator.deployment.readiness.timeout : null -> 90 s, flinkConfiguration.state.checkpoints.dir : null -> file:///opt/flink/checkpoints]), starting reconciliation.
+3m41s       Normal    SuccessfulDelete    replicaset/fraud-stream-5778b55fd8                    Deleted pod: fraud-stream-5778b55fd8-48m89
+3m41s       Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled down replica set fraud-stream-5778b55fd8 to 0 from 1
+3m41s       Normal    Killing             pod/fraud-stream-5778b55fd8-48m89                     Stopping container flink-main-container
+3m40s       Normal    Killing             pod/fraud-stream-taskmanager-2-1                      Stopping container flink-main-container
+3m38s       Normal    SuccessfulCreate    replicaset/fraud-stream-588566f88f                    Created pod: fraud-stream-588566f88f-vvdz5
+3m38s       Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled up replica set fraud-stream-588566f88f to 1
+3m37s       Normal    Pulled              pod/fraud-stream-588566f88f-vvdz5                     Container image "lab5-flink:latest" already present on machine
+3m37s       Normal    Created             pod/fraud-stream-588566f88f-vvdz5                     Created container flink-main-container
+3m37s       Normal    Started             pod/fraud-stream-588566f88f-vvdz5                     Started container flink-main-container
+3m23s       Warning   Unhealthy           pod/fraud-stream-588566f88f-vvdz5                     Startup probe failed: Get "http://10.42.0.86:8081/config": dial tcp 10.42.0.86:8081: connect: connection refused
+3m21s       Warning   Unhealthy           pod/fraud-stream-588566f88f-vvdz5                     Startup probe failed: Get "http://10.42.0.86:8081/config": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3m19s       Warning   Unhealthy           pod/fraud-stream-588566f88f-vvdz5                     Startup probe failed: HTTP probe failed with statuscode: 503
+3m13s       Normal    Created             pod/fraud-stream-taskmanager-1-1                      Created container flink-main-container
+3m13s       Normal    Started             pod/fraud-stream-taskmanager-1-1                      Started container flink-main-container
+3m13s       Normal    Pulled              pod/fraud-stream-taskmanager-1-1                      Container image "lab5-flink:latest" already present on machine
+2m44s       Normal    SpecChanged         flinkdeployment/fraud-stream                          UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.jarURI : local:///opt/flink/usrlib/streaming-fraud.jar -> local:///opt/flink/usrlib/not-a-real-job.jar]), starting reconciliation.
+2m44s       Normal    Suspended           flinkdeployment/fraud-stream                          Suspending existing deployment.
+2m42s       Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled down replica set fraud-stream-588566f88f to 0 from 1
+2m42s       Normal    SuccessfulDelete    replicaset/fraud-stream-588566f88f                    Deleted pod: fraud-stream-588566f88f-vvdz5
+2m42s       Normal    Killing             pod/fraud-stream-588566f88f-vvdz5                     Stopping container flink-main-container
+2m34s       Normal    Killing             pod/fraud-stream-taskmanager-1-1                      Stopping container flink-main-container
+2m18s       Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled up replica set fraud-stream-795995b9b4 to 1
+2m18s       Normal    SuccessfulCreate    replicaset/fraud-stream-795995b9b4                    Created pod: fraud-stream-795995b9b4-7p7pw
+2m2s        Warning   BackOff             pod/fraud-stream-795995b9b4-7p7pw                     Back-off restarting failed container flink-main-container in pod fraud-stream-795995b9b4-7p7pw_lab6(0584d572-4bf3-46f7-bd47-94099f16c315)
+118s        Warning   CrashLoopBackOff    flinkdeployment/fraud-stream                          back-off 10s restarting failed container=flink-main-container pod=fraud-stream-795995b9b4-7p7pw_lab6(0584d572-4bf3-46f7-bd47-94099f16c315)
+111s        Normal    Pulled              pod/fraud-stream-795995b9b4-7p7pw                     Container image "lab5-flink:latest" already present on machine
+111s        Normal    Created             pod/fraud-stream-795995b9b4-7p7pw                     Created container flink-main-container
+110s        Normal    Started             pod/fraud-stream-795995b9b4-7p7pw                     Started container flink-main-container
+110s        Warning   Unhealthy           pod/fraud-stream-795995b9b4-7p7pw                     Startup probe failed: Get "http://10.42.0.88:8081/config": dial tcp 10.42.0.88:8081: connect: connection refused
+62s         Warning   CrashLoopBackOff    flinkdeployment/fraud-stream                          back-off 40s restarting failed container=flink-main-container pod=fraud-stream-795995b9b4-7p7pw_lab6(0584d572-4bf3-46f7-bd47-94099f16c315)
+47s         Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled down replica set fraud-stream-795995b9b4 to 0 from 1
+47s         Normal    Rollback            flinkdeployment/fraud-stream                          Rolling back failed deployment.
+47s         Normal    SuccessfulDelete    replicaset/fraud-stream-795995b9b4                    Deleted pod: fraud-stream-795995b9b4-7p7pw
+46s         Normal    Submit              flinkdeployment/fraud-stream                          Starting deployment
+46s         Normal    Pulled              pod/fraud-stream-795995b9b4-s6tvt                     Container image "lab5-flink:latest" already present on machine
+46s         Normal    Created             pod/fraud-stream-795995b9b4-s6tvt                     Created container flink-main-container
+46s         Normal    Started             pod/fraud-stream-795995b9b4-s6tvt                     Started container flink-main-container
+46s         Normal    ScalingReplicaSet   deployment/fraud-stream                               Scaled up replica set fraud-stream-795995b9b4 to 1
+46s         Normal    SuccessfulCreate    replicaset/fraud-stream-795995b9b4                    Created pod: fraud-stream-795995b9b4-s6tvt
+33s         Warning   Unhealthy           pod/fraud-stream-795995b9b4-s6tvt                     Startup probe failed: Get "http://10.42.0.89:8081/config": dial tcp 10.42.0.89:8081: connect: connection refused
+31s         Warning   Unhealthy           pod/fraud-stream-795995b9b4-s6tvt                     Startup probe failed: Get "http://10.42.0.89:8081/config": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+29s         Warning   Unhealthy           pod/fraud-stream-795995b9b4-s6tvt                     Startup probe failed: HTTP probe failed with statuscode: 503
+22s         Normal    Started             pod/fraud-stream-taskmanager-1-1                      Started container flink-main-container
+22s         Normal    Pulled              pod/fraud-stream-taskmanager-1-1                      Container image "lab5-flink:latest" already present on machine
+22s         Normal    Created             pod/fraud-stream-taskmanager-1-1                      Created container flink-main-container
+11s         Normal    JobStatusChanged    flinkdeployment/fraud-stream                          Job status changed from RECONCILING to RUNNING

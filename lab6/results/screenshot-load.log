@@ -1,0 +1,2 @@
+## METRICS ##
+{"run_id": "cb7cb050a11b4e7888a7292fd5d714db", "count": 5000, "unique_results": 5000, "missing": 0, "rate_per_second": 500.0, "duplicates": false, "producer_wall_seconds": 10.0001, "ideal_paced_seconds": 9.998, "actual_completion_seconds": 10.0, "timing_efficiency_percent": 99.98, "p50_ms": 4, "p95_ms": 439, "p99_ms": 667, "fpr": 0.001511879049676026, "definition": "ideal = time from first to last scheduled send at requested rate; actual = first send timestamp to last committed Redis result; timing efficiency is assignment proxy, not monetary cost"}

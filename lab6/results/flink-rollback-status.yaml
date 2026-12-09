@@ -1,0 +1,97 @@
+﻿apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"flink.apache.org/v1beta1","kind":"FlinkDeployment","metadata":{"annotations":{},"name":"fraud-stream","namespace":"lab6"},"spec":{"flinkConfiguration":{"high-availability.storageDir":"file:///opt/flink/checkpoints/ha","high-availability.type":"kubernetes","kubernetes.container.image.pull-policy":"IfNotPresent","kubernetes.operator.deployment.readiness.timeout":"90 s","kubernetes.operator.deployment.rollback.enabled":"true","kubernetes.rest-service.exposed.type":"ClusterIP","metrics.reporter.prom.factory.class":"org.apache.flink.metrics.prometheus.PrometheusReporterFactory","metrics.reporter.prom.port":"9250","parallelism.default":"1","restart-strategy":"fixed-delay","restart-strategy.fixed-delay.attempts":"5","restart-strategy.fixed-delay.delay":"3 s","state.checkpoints.dir":"file:///opt/flink/checkpoints","state.savepoints.dir":"file:///opt/flink/checkpoints/savepoints","taskmanager.numberOfTaskSlots":"2"},"flinkVersion":"v1_18","image":"lab5-flink:latest","imagePullPolicy":"IfNotPresent","job":{"entryClass":"lab5.StreamingFraud","jarURI":"local:///opt/flink/usrlib/streaming-fraud.jar","parallelism":1,"upgradeMode":"savepoint"},"jobManager":{"resource":{"cpu":0.5,"memory":"768m"}},"podTemplate":{"spec":{"containers":[{"name":"flink-main-container","volumeMounts":[{"mountPath":"/opt/flink/checkpoints","name":"checkpoints"}]}],"securityContext":{"fsGroup":9999},"volumes":[{"name":"checkpoints","persistentVolumeClaim":{"claimName":"flink-checkpoints"}}]}},"serviceAccount":"flink","taskManager":{"resource":{"cpu":1,"memory":"1024m"}}}}
+  creationTimestamp: "2026-12-08T09:02:14Z"
+  finalizers:
+  - flinkdeployments.flink.apache.org/finalizer
+  generation: 20
+  name: fraud-stream
+  namespace: lab6
+  resourceVersion: "25142"
+  uid: 0df9941b-1ff6-4493-985a-4e79cda458aa
+spec:
+  flinkConfiguration:
+    high-availability.storageDir: file:///opt/flink/checkpoints/ha
+    high-availability.type: kubernetes
+    kubernetes.container.image.pull-policy: IfNotPresent
+    kubernetes.operator.deployment.readiness.timeout: 90 s
+    kubernetes.operator.deployment.rollback.enabled: "true"
+    kubernetes.rest-service.exposed.type: ClusterIP
+    metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+    metrics.reporter.prom.port: "9250"
+    parallelism.default: "1"
+    restart-strategy: fixed-delay
+    restart-strategy.fixed-delay.attempts: "5"
+    restart-strategy.fixed-delay.delay: 3 s
+    state.checkpoints.dir: file:///opt/flink/checkpoints
+    state.savepoints.dir: file:///opt/flink/checkpoints/savepoints
+    taskmanager.numberOfTaskSlots: "2"
+  flinkVersion: v1_18
+  image: lab5-flink:latest
+  imagePullPolicy: IfNotPresent
+  job:
+    args: []
+    entryClass: lab5.StreamingFraud
+    jarURI: local:///opt/flink/usrlib/not-a-real-job.jar
+    parallelism: 1
+    state: running
+    upgradeMode: savepoint
+  jobManager:
+    replicas: 1
+    resource:
+      cpu: 0.5
+      memory: 768m
+  podTemplate:
+    spec:
+      containers:
+      - name: flink-main-container
+        volumeMounts:
+        - mountPath: /opt/flink/checkpoints
+          name: checkpoints
+      securityContext:
+        fsGroup: 9999
+      volumes:
+      - name: checkpoints
+        persistentVolumeClaim:
+          claimName: flink-checkpoints
+  serviceAccount: flink
+  taskManager:
+    resource:
+      cpu: 1
+      memory: 1024m
+status:
+  clusterInfo:
+    flink-revision: a8c8b1c @ 2023-12-19T22:17:36+01:00
+    flink-version: 1.18.1
+    total-cpu: "1.5"
+    total-memory: "1879048192"
+  jobManagerDeploymentStatus: READY
+  jobStatus:
+    checkpointInfo:
+      lastPeriodicCheckpointTimestamp: 0
+    jobId: 983f4d22d4437e4b77309afea94426a1
+    jobName: Lab5 event-time fraud detection
+    savepointInfo:
+      lastPeriodicSavepointTimestamp: 0
+      savepointHistory: []
+    startTime: "1796759809558"
+    state: RUNNING
+    updateTime: "1796759824086"
+    upgradeSavepointPath: file:/opt/flink/checkpoints/savepoints/savepoint-04c16e-381a00d0cb30
+  lifecycleState: ROLLED_BACK
+  observedGeneration: 20
+  reconciliationStatus:
+    lastReconciledSpec: '{"spec":{"job":{"jarURI":"local:///opt/flink/usrlib/not-a-real-job.jar","parallelism":1,"entryClass":"lab5.StreamingFraud","args":[],"state":"running","savepointTriggerNonce":null,"initialSavepointPath":null,"checkpointTriggerNonce":null,"upgradeMode":"savepoint","allowNonRestoredState":null,"savepointRedeployNonce":null},"restartNonce":null,"flinkConfiguration":{"high-availability.storageDir":"file:///opt/flink/checkpoints/ha","high-availability.type":"kubernetes","kubernetes.container.image.pull-policy":"IfNotPresent","kubernetes.operator.deployment.readiness.timeout":"90
+      s","kubernetes.operator.deployment.rollback.enabled":"true","kubernetes.rest-service.exposed.type":"ClusterIP","metrics.reporter.prom.factory.class":"org.apache.flink.metrics.prometheus.PrometheusReporterFactory","metrics.reporter.prom.port":"9250","parallelism.default":"1","restart-strategy":"fixed-delay","restart-strategy.fixed-delay.attempts":"5","restart-strategy.fixed-delay.delay":"3
+      s","state.checkpoints.dir":"file:///opt/flink/checkpoints","state.savepoints.dir":"file:///opt/flink/checkpoints/savepoints","taskmanager.numberOfTaskSlots":"2"},"image":"lab5-flink:latest","imagePullPolicy":"IfNotPresent","serviceAccount":"flink","flinkVersion":"v1_18","ingress":null,"podTemplate":{"spec":{"containers":[{"name":"flink-main-container","volumeMounts":[{"mountPath":"/opt/flink/checkpoints","name":"checkpoints"}]}],"securityContext":{"fsGroup":9999},"volumes":[{"name":"checkpoints","persistentVolumeClaim":{"claimName":"flink-checkpoints"}}]}},"jobManager":{"resource":{"cpu":0.5,"memory":"768m","ephemeralStorage":null},"replicas":1,"podTemplate":null},"taskManager":{"resource":{"cpu":1.0,"memory":"1024m","ephemeralStorage":null},"replicas":null,"podTemplate":null},"logConfiguration":null,"mode":null},"resource_metadata":{"apiVersion":"flink.apache.org/v1beta1","firstDeployment":false}}'
+    lastStableSpec: '{"spec":{"job":{"jarURI":"local:///opt/flink/usrlib/streaming-fraud.jar","parallelism":1,"entryClass":"lab5.StreamingFraud","args":[],"state":"running","savepointTriggerNonce":null,"initialSavepointPath":null,"checkpointTriggerNonce":null,"upgradeMode":"savepoint","allowNonRestoredState":null,"savepointRedeployNonce":null},"restartNonce":null,"flinkConfiguration":{"high-availability.storageDir":"file:///opt/flink/checkpoints/ha","high-availability.type":"kubernetes","kubernetes.container.image.pull-policy":"IfNotPresent","kubernetes.operator.deployment.readiness.timeout":"90
+      s","kubernetes.operator.deployment.rollback.enabled":"true","kubernetes.rest-service.exposed.type":"ClusterIP","metrics.reporter.prom.factory.class":"org.apache.flink.metrics.prometheus.PrometheusReporterFactory","metrics.reporter.prom.port":"9250","parallelism.default":"1","restart-strategy":"fixed-delay","restart-strategy.fixed-delay.attempts":"5","restart-strategy.fixed-delay.delay":"3
+      s","state.checkpoints.dir":"file:///opt/flink/checkpoints","state.savepoints.dir":"file:///opt/flink/checkpoints/savepoints","taskmanager.numberOfTaskSlots":"2"},"image":"lab5-flink:latest","imagePullPolicy":"IfNotPresent","serviceAccount":"flink","flinkVersion":"v1_18","ingress":null,"podTemplate":{"spec":{"containers":[{"name":"flink-main-container","volumeMounts":[{"mountPath":"/opt/flink/checkpoints","name":"checkpoints"}]}],"securityContext":{"fsGroup":9999},"volumes":[{"name":"checkpoints","persistentVolumeClaim":{"claimName":"flink-checkpoints"}}]}},"jobManager":{"resource":{"cpu":0.5,"memory":"768m","ephemeralStorage":null},"replicas":1,"podTemplate":null},"taskManager":{"resource":{"cpu":1.0,"memory":"1024m","ephemeralStorage":null},"replicas":null,"podTemplate":null},"logConfiguration":null,"mode":null},"resource_metadata":{"apiVersion":"flink.apache.org/v1beta1","firstDeployment":false}}'
+    reconciliationTimestamp: 1796759788988
+    state: ROLLED_BACK
+  taskManager:
+    labelSelector: component=taskmanager,app=fraud-stream
+    replicas: 1

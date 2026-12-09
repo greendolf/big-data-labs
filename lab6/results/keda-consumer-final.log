@@ -1,0 +1,11 @@
+GROUP        lab6-scaleprobe-v2
+COORDINATOR  0
+STATE        Stable
+BALANCER     range
+MEMBERS      3
+TOTAL-LAG    0
+
+TOPIC                  PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                                CLIENT-ID           HOST
+lab6-scaling-probe-v2  0          150             0                 150             0     kafka-python-2.2.3-78f29ec9-cd76-4613-870f-3b02dc0baef9  kafka-python-2.2.3  10.42.0.70
+lab6-scaling-probe-v2  1          150             0                 150             0     kafka-python-2.2.3-81893046-2359-4f28-a443-db98975f53fc  kafka-python-2.2.3  10.42.0.69
+lab6-scaling-probe-v2  2          150             0                 150             0     kafka-python-2.2.3-9485ad01-2deb-4fdc-9171-783170c34c55  kafka-python-2.2.3  10.42.0.71

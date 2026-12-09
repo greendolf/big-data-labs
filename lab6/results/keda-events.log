@@ -1,0 +1,21 @@
+29s         Normal    Scheduled                   pod/kafka-worker-5748558c4d-fwjj7                       Successfully assigned lab6/kafka-worker-5748558c4d-fwjj7 to lab6-k3s
+14s         Normal    Scheduled                   pod/kafka-worker-5748558c4d-qthdv                       Successfully assigned lab6/kafka-worker-5748558c4d-qthdv to lab6-k3s
+14s         Normal    Scheduled                   pod/kafka-worker-5748558c4d-nvklc                       Successfully assigned lab6/kafka-worker-5748558c4d-nvklc to lab6-k3s
+30s         Normal    KEDAScalersStarted          scaledobject/kafka-worker-scaling                       Scaler kafka is built.
+30s         Normal    SuccessfulCreate            replicaset/kafka-worker-5748558c4d                      Created pod: kafka-worker-5748558c4d-fwjj7
+30s         Normal    ScalingReplicaSet           deployment/kafka-worker                                 Scaled up replica set kafka-worker-5748558c4d to 1
+29s         Normal    ScaledObjectReady           scaledobject/kafka-worker-scaling                       ScaledObject is ready for scaling
+29s         Normal    KEDAScalersStarted          scaledobject/kafka-worker-scaling                       Started scalers watch
+29s         Normal    Pulled                      pod/kafka-worker-5748558c4d-fwjj7                       Container image "lab6-runner:2" already present on machine
+29s         Normal    Started                     pod/kafka-worker-5748558c4d-fwjj7                       Started container worker
+29s         Normal    Created                     pod/kafka-worker-5748558c4d-fwjj7                       Created container worker
+14s         Normal    Started                     pod/kafka-worker-5748558c4d-nvklc                       Started container worker
+14s         Normal    Created                     pod/kafka-worker-5748558c4d-nvklc                       Created container worker
+14s         Normal    Pulled                      pod/kafka-worker-5748558c4d-nvklc                       Container image "lab6-runner:2" already present on machine
+14s         Normal    Pulled                      pod/kafka-worker-5748558c4d-qthdv                       Container image "lab6-runner:2" already present on machine
+14s         Normal    ScalingReplicaSet           deployment/kafka-worker                                 Scaled up replica set kafka-worker-5748558c4d to 3 from 1
+14s         Normal    SuccessfulRescale           horizontalpodautoscaler/keda-hpa-kafka-worker-scaling   New size: 3; reason: external metric s0-kafka-lab6-scaling-probe(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: kafka-worker-scaling,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+14s         Normal    Created                     pod/kafka-worker-5748558c4d-qthdv                       Created container worker
+14s         Normal    Started                     pod/kafka-worker-5748558c4d-qthdv                       Started container worker
+14s         Normal    SuccessfulCreate            replicaset/kafka-worker-5748558c4d                      Created pod: kafka-worker-5748558c4d-nvklc
+14s         Normal    SuccessfulCreate            replicaset/kafka-worker-5748558c4d                      Created pod: kafka-worker-5748558c4d-qthdv

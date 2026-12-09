@@ -1,0 +1,76 @@
+Release "lab6-flink-operator" has been upgraded. Happy Helming!
+NAME: lab6-flink-operator
+LAST DEPLOYED: Wed Dec  9 02:47:34 2026
+NAMESPACE: lab6
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+Release "lab6-spark-operator" has been upgraded. Happy Helming!
+NAME: lab6-spark-operator
+LAST DEPLOYED: Wed Dec  9 02:47:36 2026
+NAMESPACE: lab6
+STATUS: deployed
+REVISION: 3
+TEST SUITE: None
+Release "lab6-keda" has been upgraded. Happy Helming!
+NAME: lab6-keda
+LAST DEPLOYED: Wed Dec  9 02:47:37 2026
+NAMESPACE: lab6
+STATUS: deployed
+REVISION: 4
+TEST SUITE: None
+NOTES:
+:::^.     .::::^:     :::::::::::::::    .:::::::::.                   .^.                  
+7???~   .^7????~.     7??????????????.   :?????????77!^.              .7?7.                 
+7???~  ^7???7~.       ~!!!!!!!!!!!!!!.   :????!!!!7????7~.           .7???7.                
+7???~^7????~.                            :????:    :~7???7.         :7?????7.               
+7???7????!.           ::::::::::::.      :????:      .7???!        :7??77???7.              
+7????????7:           7???????????~      :????:       :????:      :???7?5????7.             
+7????!~????^          !77777777777^      :????:       :????:     ^???7?#P7????7.            
+7???~  ^????~                            :????:      :7???!     ^???7J#@J7?????7.           
+7???~   :7???!.                          :????:   .:~7???!.    ~???7Y&@#7777????7.          
+7???~    .7???7:      !!!!!!!!!!!!!!!    :????7!!77????7^     ~??775@@@GJJYJ?????7.         
+7???~     .!????^     7?????????????7.   :?????????7!~:      !????G@@@@@@@@5??????7:        
+::::.       :::::     :::::::::::::::    .::::::::..        .::::JGGGB@@@&7:::::::::        
+                                                                      ?@@#~                  
+                                                                      P@B^                   
+                                                                    :&G:                    
+                                                                    !5.                     
+                                                                    .Kubernetes Event-driven Autoscaling (KEDA) - Application autoscaling made simple.
+
+Get started by deploying Scaled Objects to your cluster:
+    - Information about Scaled Objects : https://keda.sh/docs/latest/concepts/
+    - Samples: https://github.com/kedacore/samples
+
+Get information about the deployed ScaledObjects:
+  kubectl get scaledobject [--namespace <namespace>]
+
+Get details about a deployed ScaledObject:
+  kubectl describe scaledobject <scaled-object-name> [--namespace <namespace>]
+
+Get information about the deployed ScaledObjects:
+  kubectl get triggerauthentication [--namespace <namespace>]
+
+Get details about a deployed ScaledObject:
+  kubectl describe triggerauthentication <trigger-authentication-name> [--namespace <namespace>]
+
+Get an overview of the Horizontal Pod Autoscalers (HPA) that KEDA is using behind the scenes:
+  kubectl get hpa [--all-namespaces] [--namespace <namespace>]
+
+Learn more about KEDA:
+- Documentation: https://keda.sh/
+- Support: https://keda.sh/support/
+- File an issue: https://github.com/kedacore/keda/issues/new/choose
+service/redis unchanged
+statefulset.apps/redis configured
+service/kafka unchanged
+statefulset.apps/kafka configured
+persistentvolumeclaim/flink-checkpoints unchanged
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+service/flink-jm-metrics unchanged
+service/flink-tm-metrics unchanged
+flinkdeployment.flink.apache.org/fraud-stream unchanged
+Cluster installed. Wait for Flink RUNNING with: kubectl --kubeconfig lab6\runtime\kubeconfig.yaml -n lab6 get flinkdeployment
+Use lab6/k8s/benchmark.yaml to run a controlled load after warmup.
+Existing monitoring containers started. Grafana: http://127.0.0.1:13000/ ; Prometheus: http://127.0.0.1:19090/

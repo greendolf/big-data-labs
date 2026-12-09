@@ -1,0 +1,17 @@
+groups:
+  - name: lab6
+    rules:
+      - alert: Lab6LatencyHigh
+        expr: lab5_e2e_p99_ms > 50
+        for: 15s
+        labels: {severity: warning}
+        annotations: {summary: 'p99 локальной цепочки превышает 50 мс'}
+      - alert: Lab6DataDrift
+        expr: lab5_drift_psi > 0.2
+        for: 15s
+        labels: {severity: warning}
+        annotations: {summary: 'PSI больше 0.2'}
+      - alert: Lab6CheckpointFailures
+        expr: increase(flink_jobmanager_job_numberOfFailedCheckpoints[5m]) > 0
+        labels: {severity: critical}
+        annotations: {summary: 'Ошибка checkpoint Flink'}

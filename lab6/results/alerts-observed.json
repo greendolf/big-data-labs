@@ -1,0 +1,14 @@
+{
+  "labels": {
+    "alertname": "Lab6DataDrift",
+    "instance": "127.0.0.1:8000",
+    "job": "lab6-monitor",
+    "severity": "warning"
+  },
+  "annotations": {
+    "summary": "PSI больше 0.2"
+  },
+  "state": "firing",
+  "activeAt": "2026-12-08T09:20:16.608522342Z",
+  "value": "5.509536649799671e+00"
+}

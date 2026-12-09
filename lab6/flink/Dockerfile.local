@@ -1,0 +1,5 @@
+# Fast local image after compiling lab6/flink/pom.xml; see Dockerfile for full build.
+FROM lab5-flink:latest
+USER root
+COPY lab6/flink/target/streaming-fraud-1.0.jar /opt/flink/usrlib/streaming-fraud.jar
+USER flink

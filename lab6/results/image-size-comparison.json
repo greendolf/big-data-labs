@@ -1,0 +1,14 @@
+{
+  "captured_utc": "2026-12-09T08:23:30.6404293Z",
+  "baseline": {
+    "image": "lab5-flink:latest",
+    "bytes": 1599221333
+  },
+  "experimental": {
+    "image": "lab6-flink:atomic-cache",
+    "bytes": 1808004844
+  },
+  "difference_bytes": 208783511,
+  "experimental_larger_percent": 13.06,
+  "result": "The experimental image is larger; no image-size reduction is claimed."
+}

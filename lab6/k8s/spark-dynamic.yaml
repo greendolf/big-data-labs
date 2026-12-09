@@ -1,0 +1,31 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata: {name: lab6-spark-dynamic-v2, namespace: lab6}
+spec:
+  type: Python
+  pythonVersion: '3'
+  mode: cluster
+  image: lab5-spark:latest
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/examples/src/main/python/pi.py
+  arguments: ['1000']
+  sparkVersion: '3.5.5'
+  restartPolicy: {type: Never}
+  sparkConf:
+    spark.dynamicAllocation.enabled: 'true'
+    spark.dynamicAllocation.shuffleTracking.enabled: 'true'
+    spark.dynamicAllocation.minExecutors: '1'
+    spark.dynamicAllocation.initialExecutors: '1'
+    spark.dynamicAllocation.maxExecutors: '2'
+    spark.dynamicAllocation.schedulerBacklogTimeout: '1s'
+    spark.dynamicAllocation.sustainedSchedulerBacklogTimeout: '1s'
+    spark.dynamicAllocation.executorIdleTimeout: '20s'
+    spark.driver.memoryOverhead: 128m
+    spark.executor.memoryOverhead: 128m
+  driver:
+    cores: 1
+    memory: 512m
+    serviceAccount: lab6-spark
+  executor:
+    cores: 1
+    memory: 512m

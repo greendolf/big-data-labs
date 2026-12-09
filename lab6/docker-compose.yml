@@ -1,0 +1,125 @@
+services:
+  k3s:
+    image: rancher/k3s:v1.30.6-k3s1
+    container_name: lab6-k3s
+    privileged: true
+    hostname: k3s
+    mem_limit: 3500m
+    ports:
+      - 127.0.0.1:27681:6443
+      - 127.0.0.1:13000:3000
+      - 127.0.0.1:19090:9090
+      - 127.0.0.1:18081:18081
+      - 127.0.0.1:14466:4466
+    tmpfs: [/run, /var/run]
+    volumes:
+      - lab6-k3s-data:/var/lib/rancher/k3s
+    command: [server, --disable, traefik, --disable, servicelb, --tls-san, 127.0.0.1, --tls-san, k3s, --write-kubeconfig-mode, '644']
+    healthcheck:
+      test: [CMD-SHELL, "kubectl get nodes --no-headers | grep -q ' Ready '"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 20s
+
+  bootstrap:
+    build:
+      context: ..
+      dockerfile: lab6/compose/Dockerfile
+    container_name: lab6-bootstrap
+    depends_on:
+      k3s:
+        condition: service_healthy
+    working_dir: /workspace
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - lab6-runtime:/runtime
+    command: [bash, /workspace/lab6/compose/bootstrap.sh]
+    restart: "no"
+
+  flink-ui:
+    image: lab6-bootstrap:latest
+    container_name: lab6-flink-ui
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    network_mode: service:k3s
+    volumes:
+      - lab6-runtime:/runtime:ro
+    entrypoint: [kubectl]
+    command: [--kubeconfig=/runtime/kubeconfig-internal.yaml, port-forward, --address, 0.0.0.0, -n, lab6, service/fraud-stream-rest, 18081:8081]
+    restart: unless-stopped
+
+  headlamp-ui:
+    image: lab6-bootstrap:latest
+    container_name: lab6-headlamp-ui
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    network_mode: service:k3s
+    volumes:
+      - lab6-runtime:/runtime:ro
+    entrypoint: [kubectl]
+    command: [--kubeconfig=/runtime/kubeconfig-internal.yaml, port-forward, --address, 0.0.0.0, -n, lab6, service/headlamp, 4466:80]
+    restart: unless-stopped
+
+  monitor:
+    image: lab6-monitor:latest
+    build:
+      context: ..
+      dockerfile: lab6/monitoring/Dockerfile
+    container_name: lab6-monitor
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    network_mode: service:k3s
+    entrypoint: [/bin/sh, -c]
+    command: ["export REDIS_HOST=$(cat /runtime/redis-ip); exec python3 /work/app/lab6_monitor.py"]
+    volumes:
+      - lab6-runtime:/runtime:ro
+    restart: unless-stopped
+
+  prometheus:
+    image: lab6-prometheus:latest
+    build:
+      context: ./monitoring
+      dockerfile: Dockerfile.prometheus
+    container_name: lab6-prometheus
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    network_mode: service:k3s
+    command: [--config.file=/runtime/prometheus.yml, --storage.tsdb.path=/prometheus]
+    volumes:
+      - lab6-runtime:/runtime:ro
+      - lab6-prometheus-data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: lab6-grafana:latest
+    build:
+      context: ./monitoring
+      dockerfile: Dockerfile.grafana
+    container_name: lab6-grafana
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+      prometheus:
+        condition: service_started
+    network_mode: service:k3s
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - lab6-grafana-data:/var/lib/grafana
+    restart: unless-stopped
+
+volumes:
+  lab6-runtime:
+    name: lab6-runtime
+  lab6-k3s-data:
+    name: lab6-k3s-compose-data
+  lab6-prometheus-data:
+    name: lab6-prometheus-data
+  lab6-grafana-data:
+    name: lab6-grafana-data

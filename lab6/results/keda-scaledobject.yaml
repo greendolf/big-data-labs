@@ -1,0 +1,59 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"keda.sh/v1alpha1","kind":"ScaledObject","metadata":{"annotations":{},"name":"kafka-worker-scaling","namespace":"lab6"},"spec":{"cooldownPeriod":60,"maxReplicaCount":3,"minReplicaCount":1,"pollingInterval":10,"scaleTargetRef":{"name":"kafka-worker"},"triggers":[{"metadata":{"allowIdleConsumers":"true","bootstrapServers":"kafka:9092","consumerGroup":"lab6-scaleprobe","lagThreshold":"100","offsetResetPolicy":"earliest","topic":"lab6-scaling-probe"},"type":"kafka"}]}}
+  creationTimestamp: "2026-12-08T11:46:51Z"
+  finalizers:
+  - finalizer.keda.sh
+  generation: 1
+  labels:
+    scaledobject.keda.sh/name: kafka-worker-scaling
+  name: kafka-worker-scaling
+  namespace: lab6
+  resourceVersion: "6144"
+  uid: 55cbe502-65b3-4a25-b6ea-e323f49dab1f
+spec:
+  cooldownPeriod: 60
+  maxReplicaCount: 3
+  minReplicaCount: 1
+  pollingInterval: 10
+  scaleTargetRef:
+    name: kafka-worker
+  triggers:
+  - metadata:
+      allowIdleConsumers: "true"
+      bootstrapServers: kafka:9092
+      consumerGroup: lab6-scaleprobe
+      lagThreshold: "100"
+      offsetResetPolicy: earliest
+      topic: lab6-scaling-probe
+    type: kafka
+status:
+  conditions:
+  - message: ScaledObject is defined correctly and is ready for scaling
+    reason: ScaledObjectReady
+    status: "True"
+    type: Ready
+  - message: Scaling is performed because triggers are active
+    reason: ScalerActive
+    status: "True"
+    type: Active
+  - message: No fallbacks are active on this scaled object
+    reason: NoFallbackFound
+    status: "False"
+    type: Fallback
+  - status: Unknown
+    type: Paused
+  externalMetricNames:
+  - s0-kafka-lab6-scaling-probe
+  hpaName: keda-hpa-kafka-worker-scaling
+  lastActiveTime: "2026-12-08T11:47:12Z"
+  originalReplicaCount: 1
+  scaleTargetGVKR:
+    group: apps
+    kind: Deployment
+    resource: deployments
+    version: v1
+  scaleTargetKind: apps/v1.Deployment

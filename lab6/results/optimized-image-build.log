@@ -1,0 +1,34 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.local
+#1 transferring dockerfile: 404B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/lab5-flink:latest
+#2 DONE 0.1s
+
+#3 [1/2] FROM docker.io/library/lab5-flink:latest@sha256:17559f34b4f5bb258905bece1be666ea03be6db9ed24544343d980bb80b8b767
+#3 resolve docker.io/library/lab5-flink:latest@sha256:17559f34b4f5bb258905bece1be666ea03be6db9ed24544343d980bb80b8b767 0.0s done
+#3 CACHED
+
+#4 [internal] load build context
+#4 transferring context: 6.95MB 0.1s
+#4 transferring context: 105.22MB 0.7s done
+#4 DONE 0.8s
+
+#5 [2/2] COPY lab6/flink/target/streaming-fraud-1.0.jar /opt/flink/usrlib/streaming-fraud.jar
+#5 DONE 0.3s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 2.4s done
+#6 exporting manifest sha256:16eb5b90952fbb756385db41a911062981f3bb1df42751856c8bd7e8fa822860 done
+#6 exporting config sha256:a2327baf9539f80c54e982650df7bee405aaf6ff14184e1e55d559dbda2da0c3 done
+#6 exporting attestation manifest sha256:77b700dae1df060ac4dd738df6bfab9dae83f669b4d6f315b9a1a7239898b4d4 done
+#6 exporting manifest list sha256:d66b39842d121a14979496f5a9f3b8586b345d653b9466bea16811e6b81e2586 done
+#6 naming to docker.io/library/lab6-flink:atomic-cache done
+#6 unpacking to docker.io/library/lab6-flink:atomic-cache
+#6 unpacking to docker.io/library/lab6-flink:atomic-cache 0.4s done
+#6 DONE 3.0s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/j92snryn12rpeuj9pjknaf8db

@@ -1,0 +1,2 @@
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES          SELECTOR
+lab6-canary-demo   1/1     1            1           35s   web          lab6-runner:2   app=lab6-canary-demo

@@ -1,0 +1,17 @@
+{
+  "requests": 100,
+  "versions": {
+    "stable": 95,
+    "candidate": 5
+  },
+  "score_range": [
+    0.0,
+    0.0
+  ],
+  "status": {
+    "weight_percent": 5,
+    "candidate_requests": 5,
+    "stable_requests": 95,
+    "rollbacks": 0
+  }
+}

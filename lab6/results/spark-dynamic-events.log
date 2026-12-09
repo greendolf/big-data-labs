@@ -1,0 +1,16 @@
+17s         Normal    Scheduled                   pod/pythonpi-918b67a257343674-exec-2                  Successfully assigned lab6/pythonpi-918b67a257343674-exec-2 to lab6-k3s
+37s         Warning   FailedScheduling            pod/pythonpi-918b67a257343674-exec-2                  0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+41s         Normal    Scheduled                   pod/pythonpi-918b67a257343674-exec-1                  Successfully assigned lab6/pythonpi-918b67a257343674-exec-1 to lab6-k3s
+43s         Warning   FailedScheduling            pod/pythonpi-918b67a257343674-exec-1                  0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+44s         Normal    SparkExecutorPending        sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-1] is pending
+42s         Normal    Created                     pod/pythonpi-918b67a257343674-exec-1                  Created container spark-kubernetes-executor
+42s         Normal    Pulled                      pod/pythonpi-918b67a257343674-exec-1                  Container image "lab5-spark:latest" already present on machine
+42s         Normal    Started                     pod/pythonpi-918b67a257343674-exec-1                  Started container spark-kubernetes-executor
+41s         Normal    SparkExecutorRunning        sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-1] is running
+37s         Normal    SparkExecutorPending        sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-2] is pending
+18s         Normal    Pulled                      pod/pythonpi-918b67a257343674-exec-2                  Container image "lab5-spark:latest" already present on machine
+18s         Normal    Created                     pod/pythonpi-918b67a257343674-exec-2                  Created container spark-kubernetes-executor
+18s         Normal    SparkExecutorCompleted      sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-1] completed
+17s         Normal    Started                     pod/pythonpi-918b67a257343674-exec-2                  Started container spark-kubernetes-executor
+17s         Normal    SparkExecutorRunning        sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-2] is running
+13s         Warning   SparkExecutorFailed         sparkapplication/lab6-spark-dynamic                   Executor [pythonpi-918b67a257343674-exec-2 %!s(int32=1) Error] failed with ExitCode: %!d(MISSING), Reason: %!s(MISSING)

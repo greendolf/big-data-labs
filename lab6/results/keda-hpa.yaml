@@ -1,0 +1,74 @@
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"keda.sh/v1alpha1","kind":"ScaledObject","metadata":{"annotations":{},"name":"kafka-worker-scaling","namespace":"lab6"},"spec":{"cooldownPeriod":60,"maxReplicaCount":3,"minReplicaCount":1,"pollingInterval":10,"scaleTargetRef":{"name":"kafka-worker"},"triggers":[{"metadata":{"allowIdleConsumers":"true","bootstrapServers":"kafka:9092","consumerGroup":"lab6-scaleprobe","lagThreshold":"100","offsetResetPolicy":"earliest","topic":"lab6-scaling-probe"},"type":"kafka"}]}}
+  creationTimestamp: "2026-12-08T11:46:51Z"
+  labels:
+    app.kubernetes.io/managed-by: keda-operator
+    app.kubernetes.io/name: keda-hpa-kafka-worker-scaling
+    app.kubernetes.io/part-of: kafka-worker-scaling
+    app.kubernetes.io/version: 2.16.1
+    scaledobject.keda.sh/name: kafka-worker-scaling
+  name: keda-hpa-kafka-worker-scaling
+  namespace: lab6
+  ownerReferences:
+  - apiVersion: keda.sh/v1alpha1
+    blockOwnerDeletion: true
+    controller: true
+    kind: ScaledObject
+    name: kafka-worker-scaling
+    uid: 55cbe502-65b3-4a25-b6ea-e323f49dab1f
+  resourceVersion: "6104"
+  uid: 9aa0fad8-95c7-42fe-afda-deec1f81c90a
+spec:
+  maxReplicas: 3
+  metrics:
+  - external:
+      metric:
+        name: s0-kafka-lab6-scaling-probe
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: kafka-worker-scaling
+      target:
+        averageValue: "100"
+        type: AverageValue
+    type: External
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: kafka-worker
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-08T11:47:07Z"
+    message: the HPA controller was able to update the target scale to 3
+    reason: SucceededRescale
+    status: "True"
+    type: AbleToScale
+  - lastTransitionTime: "2026-12-08T11:47:07Z"
+    message: 'the HPA was able to successfully calculate a replica count from external
+      metric s0-kafka-lab6-scaling-probe(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name:
+      kafka-worker-scaling,},MatchExpressions:[]LabelSelectorRequirement{},})'
+    reason: ValidMetricFound
+    status: "True"
+    type: ScalingActive
+  - lastTransitionTime: "2026-12-08T11:47:07Z"
+    message: the desired replica count is more than the maximum replica count
+    reason: TooManyReplicas
+    status: "True"
+    type: ScalingLimited
+  currentMetrics:
+  - external:
+      current:
+        averageValue: "400"
+      metric:
+        name: s0-kafka-lab6-scaling-probe
+        selector:
+          matchLabels:
+            scaledobject.keda.sh/name: kafka-worker-scaling
+    type: External
+  currentReplicas: 1
+  desiredReplicas: 3
+  lastScaleTime: "2026-12-08T11:47:07Z"

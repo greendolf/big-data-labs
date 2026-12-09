@@ -1,0 +1,72 @@
+3.4.1: Pulling from apache/hadoop
+3da47e30e0b8: Pulling fs layer
+73bf0366d627: Pulling fs layer
+8ba884070f61: Pulling fs layer
+93cf21fbbef2: Pulling fs layer
+c778ba593b2f: Pulling fs layer
+782cc61249e1: Pulling fs layer
+62371aa21ed7: Pulling fs layer
+a99f0329f9e1: Pulling fs layer
+a3de4f0aebed: Pulling fs layer
+126875c5019e: Pulling fs layer
+95cfbfe67739: Pulling fs layer
+e8adfb95322d: Pulling fs layer
+36b23ba8b2ef: Pulling fs layer
+08af2d7d7ec2: Pulling fs layer
+086c6a12104a: Pulling fs layer
+13a0fd9e312b: Pulling fs layer
+34a986ee3c28: Pulling fs layer
+b08b5eed2a97: Pulling fs layer
+cb57cff56e54: Pulling fs layer
+6503fca807cb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+2f91676ace52: Pulling fs layer
+4f4fb700ef54: Already exists
+93cf21fbbef2: Download complete
+36b23ba8b2ef: Download complete
+782cc61249e1: Download complete
+a99f0329f9e1: Download complete
+62371aa21ed7: Download complete
+a3de4f0aebed: Download complete
+126875c5019e: Download complete
+3da47e30e0b8: Download complete
+95cfbfe67739: Download complete
+e8adfb95322d: Download complete
+73bf0366d627: Download complete
+6503fca807cb: Download complete
+13a0fd9e312b: Download complete
+34a986ee3c28: Download complete
+b08b5eed2a97: Download complete
+8ba884070f61: Download complete
+08af2d7d7ec2: Download complete
+086c6a12104a: Download complete
+2f91676ace52: Download complete
+8ba884070f61: Pull complete
+93cf21fbbef2: Pull complete
+c778ba593b2f: Download complete
+c778ba593b2f: Pull complete
+782cc61249e1: Pull complete
+a99f0329f9e1: Pull complete
+62371aa21ed7: Pull complete
+a3de4f0aebed: Pull complete
+126875c5019e: Pull complete
+95cfbfe67739: Pull complete
+e8adfb95322d: Pull complete
+73bf0366d627: Pull complete
+08af2d7d7ec2: Pull complete
+086c6a12104a: Pull complete
+13a0fd9e312b: Pull complete
+34a986ee3c28: Pull complete
+b08b5eed2a97: Pull complete
+36b23ba8b2ef: Pull complete
+6503fca807cb: Pull complete
+4f4fb700ef54: Pull complete
+cb57cff56e54: Download complete
+3da47e30e0b8: Pull complete
+3da47e30e0b8: Pull complete
+2f91676ace52: Pull complete
+cb57cff56e54: Pull complete
+Digest: sha256:69ffa97339aff768c4e6120c3fb27aa04c121402b1c8158408a5fb5be586a30e
+Status: Downloaded newer image for apache/hadoop:3.4.1
+docker.io/apache/hadoop:3.4.1

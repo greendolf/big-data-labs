@@ -1,0 +1,10 @@
+usage: run.py [-h] [--count COUNT] [--rate RATE] [--timeout TIMEOUT]
+              [--duplicate] [--feature-scale FEATURE_SCALE]
+
+options:
+  -h, --help            show this help message and exit
+  --count COUNT
+  --rate RATE
+  --timeout TIMEOUT
+  --duplicate
+  --feature-scale FEATURE_SCALE

@@ -1,0 +1,50 @@
+apiVersion: flink.apache.org/v1beta1
+kind: FlinkDeployment
+metadata:
+  name: fraud-stream
+  namespace: lab6
+spec:
+  image: lab5-flink:latest
+  imagePullPolicy: IfNotPresent
+  flinkVersion: v1_18
+  serviceAccount: flink
+  flinkConfiguration:
+    metrics.reporter.prom.factory.class: org.apache.flink.metrics.prometheus.PrometheusReporterFactory
+    metrics.reporter.prom.port: '9250'
+    taskmanager.numberOfTaskSlots: '2'
+    parallelism.default: '1'
+    kubernetes.container.image.pull-policy: IfNotPresent
+    kubernetes.rest-service.exposed.type: ClusterIP
+    restart-strategy: fixed-delay
+    restart-strategy.fixed-delay.attempts: '5'
+    restart-strategy.fixed-delay.delay: 3 s
+    state.checkpoints.dir: file:///opt/flink/checkpoints
+    state.savepoints.dir: file:///opt/flink/checkpoints/savepoints
+    high-availability.type: kubernetes
+    high-availability.storageDir: file:///opt/flink/checkpoints/ha
+    kubernetes.operator.deployment.rollback.enabled: 'true'
+    kubernetes.operator.deployment.readiness.timeout: 90 s
+  podTemplate:
+    spec:
+      securityContext:
+        fsGroup: 9999
+      containers:
+        - name: flink-main-container
+          volumeMounts:
+            - name: checkpoints
+              mountPath: /opt/flink/checkpoints
+      volumes:
+        - name: checkpoints
+          persistentVolumeClaim:
+            claimName: flink-checkpoints
+  jobManager:
+    resource: {memory: '768m', cpu: 0.5}
+  taskManager:
+    resource: {memory: '1024m', cpu: 0.9}
+  job:
+    jarURI: local:///opt/flink/usrlib/streaming-fraud.jar
+    entryClass: lab5.StreamingFraud
+    parallelism: 1
+    upgradeMode: savepoint
+
+

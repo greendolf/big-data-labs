@@ -1,0 +1,32 @@
+{
+  "scope": "requested vCPU-seconds for Flink JobManager and TaskManager over a paced batch; excludes other resources and provider tariffs",
+  "note": "one run per setting; timing and processing latency differ, not a financial bill or SLA proof",
+  "comparisons": [
+    {
+      "workload": "normal",
+      "baseline_vcpu_seconds": 15.0015,
+      "trial_vcpu_seconds": 11.6104,
+      "proxy_reduction_percent": 22.61,
+      "baseline_p99_ms": 168,
+      "trial_p99_ms": 153,
+      "candidate_vcpu_seconds": 11.5058,
+      "candidate_proxy_reduction_percent": 23.3,
+      "candidate_p99_ms": 90,
+      "baseline_missing": 0,
+      "trial_missing": 0
+    },
+    {
+      "workload": "peak",
+      "baseline_vcpu_seconds": 7.503,
+      "trial_vcpu_seconds": 6.0571,
+      "proxy_reduction_percent": 19.27,
+      "baseline_p99_ms": 33,
+      "trial_p99_ms": 972,
+      "candidate_vcpu_seconds": 5.7603,
+      "candidate_proxy_reduction_percent": 23.23,
+      "candidate_p99_ms": 65,
+      "baseline_missing": 0,
+      "trial_missing": 0
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+flinkdeployment.flink.apache.org/fraud-stream patched
+Automatic rollback restored a RUNNING job after the invalid JAR.
+flinkdeployment.flink.apache.org/fraud-stream configured

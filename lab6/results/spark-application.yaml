@@ -1,0 +1,48 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"sparkoperator.k8s.io/v1beta2","kind":"SparkApplication","metadata":{"annotations":{},"name":"lab6-spark-pi","namespace":"lab6"},"spec":{"arguments":["10"],"driver":{"cores":1,"memory":"512m","serviceAccount":"lab6-spark"},"executor":{"cores":1,"instances":1,"memory":"512m"},"image":"lab5-spark:latest","imagePullPolicy":"IfNotPresent","mainApplicationFile":"local:///opt/spark/examples/src/main/python/pi.py","mode":"cluster","pythonVersion":"3","restartPolicy":{"type":"Never"},"sparkVersion":"3.5.3","type":"Python"}}
+  creationTimestamp: "2026-12-08T11:44:32Z"
+  generation: 1
+  name: lab6-spark-pi
+  namespace: lab6
+  resourceVersion: "6002"
+  uid: 7c1e1260-9f78-4439-ae92-03570d54e761
+spec:
+  arguments:
+  - "10"
+  driver:
+    cores: 1
+    memory: 512m
+    serviceAccount: lab6-spark
+  executor:
+    cores: 1
+    instances: 1
+    memory: 512m
+  image: lab5-spark:latest
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/examples/src/main/python/pi.py
+  mode: cluster
+  pythonVersion: "3"
+  restartPolicy:
+    type: Never
+  sparkVersion: 3.5.3
+  type: Python
+status:
+  applicationState:
+    state: COMPLETED
+  driverInfo:
+    podName: lab6-spark-pi-driver
+    webUIAddress: 10.43.157.60:4040
+    webUIPort: 4040
+    webUIServiceName: lab6-spark-pi-ui-svc
+  executionAttempts: 1
+  executorState:
+    pythonpi-59cf79a255786420-exec-1: COMPLETED
+  lastSubmissionAttemptTime: "2026-12-08T11:44:32Z"
+  sparkApplicationId: spark-3a31f21982984719b8d72b01c6e4a3c1
+  submissionAttempts: 1
+  submissionID: fac279a7-a5d1-4291-88be-ecf955e9efef
+  terminationTime: "2026-12-08T11:46:25Z"

@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: benchmark-example, namespace: lab6}
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: runner
+          image: lab6-runner:1
+          imagePullPolicy: IfNotPresent
+          args: [--count, '5000', --rate, '500']
+          resources:
+            requests: {cpu: 100m, memory: 96Mi}
+            limits: {cpu: '1', memory: 256Mi}

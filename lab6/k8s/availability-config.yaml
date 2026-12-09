@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  availability.py: "\"\"\"Probe observed job availability once per second; not a long-term
+    SLA proof.\"\"\"\nimport argparse,json,time,urllib.request\np=argparse.ArgumentParser();p.add_argument('--seconds',type=int,default=60);a=p.parse_args()\nstart=time.monotonic();samples=[]\nfor
+    i in range(a.seconds):\n ok=False; state='unreachable'\n try:\n  d=json.load(urllib.request.urlopen('http://fraud-stream-rest:8081/jobs/overview',timeout=0.8))\n
+    \ jobs=d.get('jobs',[]);state=jobs[0]['state'] if jobs else 'no_job';ok=bool(jobs
+    and state=='RUNNING' and jobs[0]['tasks']['running']==jobs[0]['tasks']['total'])\n
+    except Exception as e:state=type(e).__name__\n samples.append({'second':i,'ok':ok,'state':state})\n
+    wait=start+i+1-time.monotonic()\n if wait>0:time.sleep(wait)\nresult={'samples':len(samples),'successful':sum(x['ok']
+    for x in samples),'unavailable':sum(not x['ok'] for x in samples),'observed_availability_percent':100*sum(x['ok']
+    for x in samples)/len(samples),'interval_seconds':1,'definition':'fraction of
+    1-second Flink REST job-state probes; not a measured long-term availability SLA','details':samples}\nprint(json.dumps(result,ensure_ascii=False),flush=True)\r\n"
+kind: ConfigMap
+metadata:
+  name: lab6-scripts
+  namespace: lab6

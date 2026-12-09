@@ -1,0 +1,9 @@
+controller:
+  workers: 2
+  resources:
+    requests: {cpu: 50m, memory: 128Mi}
+    limits: {cpu: '1', memory: 512Mi}
+spark:
+  jobNamespaces: [lab6]
+webhook:
+  enable: false

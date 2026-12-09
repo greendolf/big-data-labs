@@ -1,0 +1,6 @@
+LAST SEEN   TYPE      REASON                         OBJECT                                    MESSAGE
+48s         Normal    ScalingReplicaSet              deployment/autoscale-probe                Scaled up replica set autoscale-probe-55678b775f to 1
+33s         Warning   FailedGetResourceMetric        horizontalpodautoscaler/autoscale-probe   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+33s         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/autoscale-probe   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+18s         Normal    SuccessfulRescale              horizontalpodautoscaler/autoscale-probe   New size: 3; reason: cpu resource utilization (percentage of request) above target
+18s         Normal    ScalingReplicaSet              deployment/autoscale-probe                Scaled up replica set autoscale-probe-55678b775f to 3 from 1

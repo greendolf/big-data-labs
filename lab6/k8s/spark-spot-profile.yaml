@@ -1,0 +1,27 @@
+# Configuration example only: requires separate labelled on-demand and spot
+# node pools and a working Spark Operator mutating admission webhook.
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata: {name: lab6-spot-profile, namespace: lab6}
+spec:
+  type: Python
+  pythonVersion: '3'
+  mode: cluster
+  image: lab5-spark:latest
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/examples/src/main/python/pi.py
+  arguments: ['100']
+  sparkVersion: '3.5.5'
+  restartPolicy: {type: OnFailure, onFailureRetries: 3, onSubmissionFailureRetries: 3}
+  driver:
+    cores: 1
+    memory: 512m
+    serviceAccount: lab6-spark
+    nodeSelector: {capacity-type: on-demand}
+  executor:
+    cores: 1
+    instances: 2
+    memory: 512m
+    nodeSelector: {capacity-type: spot}
+    tolerations:
+      - {key: capacity-type, operator: Equal, value: spot, effect: NoSchedule}

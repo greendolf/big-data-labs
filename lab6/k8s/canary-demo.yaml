@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lab6-canary-demo, namespace: lab6}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  progressDeadlineSeconds: 20
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector: {matchLabels: {app: lab6-canary-demo}}
+  template:
+    metadata: {labels: {app: lab6-canary-demo}}
+    spec:
+      containers:
+        - name: web
+          image: lab6-runner:2
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, http.server, '8080']
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: 8080}, periodSeconds: 2, failureThreshold: 2}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 96Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: lab6-canary-demo, namespace: lab6}
+spec:
+  selector: {app: lab6-canary-demo}
+  ports: [{port: 8080, targetPort: 8080}]

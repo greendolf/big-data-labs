@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: spark-gpu-profile, namespace: lab6}
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector: {accelerator: nvidia-gpu}
+      tolerations:
+        - {key: nvidia.com/gpu, operator: Exists, effect: NoSchedule}
+      containers:
+        - name: spark-gpu
+          image: apache/spark:3.5.5
+          args: [spark-submit, --conf, 'spark.plugins=com.nvidia.spark.SQLPlugin', --conf, 'spark.task.resource.gpu.amount=0.25', 'local:///opt/spark/examples/src/main/python/pi.py']
+          resources:
+            requests: {cpu: '1', memory: 2Gi, nvidia.com/gpu: '1'}
+            limits: {cpu: '2', memory: 4Gi, nvidia.com/gpu: '1'}

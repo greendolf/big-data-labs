@@ -1,0 +1,37 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.local
+#1 transferring dockerfile: 334B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/lab5-flink:latest
+#2 DONE 0.1s
+
+#3 [1/2] FROM docker.io/library/lab5-flink:latest@sha256:17559f34b4f5bb258905bece1be666ea03be6db9ed24544343d980bb80b8b767
+#3 resolve docker.io/library/lab5-flink:latest@sha256:17559f34b4f5bb258905bece1be666ea03be6db9ed24544343d980bb80b8b767 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 2.33MB 0.1s
+#4 transferring context: 105.22MB 1.1s done
+#4 DONE 1.1s
+
+#3 [1/2] FROM docker.io/library/lab5-flink:latest@sha256:17559f34b4f5bb258905bece1be666ea03be6db9ed24544343d980bb80b8b767
+#3 CACHED
+
+#5 [2/2] COPY lab6/inference/target/streaming-fraud-1.0.jar /opt/flink/usrlib/streaming-fraud.jar
+#5 DONE 0.5s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 3.3s done
+#6 exporting manifest sha256:a77458e6dfea6234ea2d8624dde6805ccdbb6446eb7ba56b21010d5535f69cc8 done
+#6 exporting config sha256:13abc22e804b2b91c0dd67e299e14d69e589a805ddf4a8c5353a1f0affb77ed4 done
+#6 exporting attestation manifest sha256:ea3982bc24cf99782f6a39c6d3ece3563bb674e77e14d7204f9bbebab61fd164 done
+#6 exporting manifest list sha256:ff010d6a3ab8509d9d7d53c63a3e28569024027ed0d48646c3ade49d8bb49f6f done
+#6 naming to docker.io/library/lab6-flink:inference-measure done
+#6 unpacking to docker.io/library/lab6-flink:inference-measure
+#6 unpacking to docker.io/library/lab6-flink:inference-measure 0.7s done
+#6 DONE 4.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/vpwu4ff9nyp9luy52wvsp03dj

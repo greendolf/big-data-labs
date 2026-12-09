@@ -1,0 +1,18 @@
+# Config-only example: dedicated Kafka consumer deployment, not FlinkDeployment.
+# KEDA requires its CRDs/controller and the topic/consumer group to exist.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata: {name: kafka-worker-scaling, namespace: lab6}
+spec:
+  scaleTargetRef: {name: kafka-worker}
+  minReplicaCount: 1
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: kafka:9092
+        consumerGroup: lab6-scaleprobe
+        topic: lab6-scaling-probe
+        lagThreshold: '1000'

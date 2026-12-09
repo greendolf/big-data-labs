@@ -1,0 +1,4 @@
+FROM lab5-flink:latest
+USER root
+COPY lab6/inference/target/streaming-fraud-1.0.jar /opt/flink/usrlib/streaming-fraud.jar
+USER flink

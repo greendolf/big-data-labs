@@ -1,0 +1,6 @@
+NAME                                         CPU(cores)   MEMORY(bytes)   
+flink-kubernetes-operator-7d46c99459-hdhvb   6m           493Mi           
+fraud-stream-758484b9d-m65d8                 30m          480Mi           
+fraud-stream-taskmanager-1-2                 165m         339Mi           
+kafka-0                                      59m          156Mi           
+redis-0                                      15m          29Mi            

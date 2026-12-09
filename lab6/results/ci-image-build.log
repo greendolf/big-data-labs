@@ -1,0 +1,44 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 548B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.9s
+
+#3 [1/6] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#3 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 1.42MB 0.0s done
+#4 DONE 0.1s
+
+#5 [2/6] WORKDIR /work
+#5 CACHED
+
+#6 [4/6] COPY lab5/flink/models/replay.jsonl /work/replay.jsonl
+#6 CACHED
+
+#7 [3/6] RUN pip install --no-cache-dir kafka-python-ng==2.2.3 redis==5.2.1
+#7 CACHED
+
+#8 [5/6] COPY lab5/flink/models/model_metrics.json /work/model_metrics.json
+#8 CACHED
+
+#9 [6/6] COPY lab6/runner/run.py /work/run.py
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:42f2a6c4a3cdda0349440fcb20da11549feca5248ecd324bdba093ee9f5ee954 done
+#10 exporting config sha256:e8229d4b5db84e756dc520ff6b1010b39490f2e78bd819261715939b2ed89f30 done
+#10 exporting attestation manifest sha256:ab121f396ab18e4393e03340983d89ee0f4868d3e15d94d242b86ef48a380f6c 0.0s done
+#10 exporting manifest list sha256:af406f4d8ebe1a9c5d0bc46dda9bac3aa65b98726a7dbfb6ce1b30ff46448667
+#10 exporting manifest list sha256:af406f4d8ebe1a9c5d0bc46dda9bac3aa65b98726a7dbfb6ce1b30ff46448667 done
+#10 naming to docker.io/library/lab6-runner:ci done
+#10 unpacking to docker.io/library/lab6-runner:ci done
+#10 DONE 0.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/rm2ygme3f0esc0n3y5ftslv8v

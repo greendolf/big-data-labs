@@ -1,0 +1,981 @@
+﻿Starting Operator
+[33m2026-12-08 19:44:33,336[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] --------------------------------------------------------------------------------
+[m[33m2026-12-08 19:44:33,365[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  Starting Flink Kubernetes Operator (Version: 1.10.0, Flink Version: 1.19.1, Rev:c703255, Date:2024-10-14T23:58:41+02:00)
+[m[33m2026-12-08 19:44:33,365[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  OS current user: flink
+[m[33m2026-12-08 19:44:33,365[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  JVM: OpenJDK 64-Bit Server VM - Eclipse Adoptium - 11/11.0.24+8
+[m[33m2026-12-08 19:44:33,365[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  Arch: amd64
+[m[33m2026-12-08 19:44:33,369[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  Maximum heap size: 123 MiBytes
+[m[33m2026-12-08 19:44:33,369[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  JAVA_HOME: /opt/java/openjdk
+[m[33m2026-12-08 19:44:33,369[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  JVM Options:
+[m[33m2026-12-08 19:44:33,370[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]     -Dlog4j.configurationFile=/opt/flink/conf/log4j-operator.properties
+[m[33m2026-12-08 19:44:33,370[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  Program Arguments: (none)
+[m[33m2026-12-08 19:44:33,370[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ]  Classpath: ./flink-kubernetes-standalone-1.10.0.jar:./flink-kubernetes-operator-1.10.0-shaded.jar:/opt/flink/operator-lib/*
+[m[33m2026-12-08 19:44:33,370[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] --------------------------------------------------------------------------------
+[m[33m2026-12-08 19:44:33,901[m [36mi.f.k.c.d.i.VersionUsageUtils [m [33m[WARN ] The client is using resource type 'flinkstatesnapshots' with unstable version 'v1beta1'
+[m[33m2026-12-08 19:44:34,211[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Using legacy YAML parser to load flink configuration file from /opt/flink/conf/flink-conf.yaml.
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: parallelism.default, 1
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: taskmanager.numberOfTaskSlots, 1
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.reconcile.interval, 15 s
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.watched.namespaces, lab6
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.interval, 5 MINUTE
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.observer.progress-check.interval, 5 s
+[m[33m2026-12-08 19:44:34,214[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.enabled, true
+[m[33m2026-12-08 19:44:34,215[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.port, 8085
+[m[33m2026-12-08 19:44:34,215[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.factory.class, org.apache.flink.metrics.slf4j.Slf4jReporterFactory
+[m[33m2026-12-08 19:44:34,251[m [36mo.a.f.k.o.c.FlinkConfigManager[m [32m[INFO ] Setting default configuration to {parallelism.default=1, taskmanager.numberOfTaskSlots=1, kubernetes.operator.reconcile.interval=15 s, kubernetes.operator.watched.namespaces=lab6, kubernetes.operator.metrics.reporter.slf4j.interval=5 MINUTE, kubernetes.operator.observer.progress-check.interval=5 s, kubernetes.operator.health.probe.enabled=true, kubernetes.operator.health.probe.port=8085, kubernetes.operator.metrics.reporter.slf4j.factory.class=org.apache.flink.metrics.slf4j.Slf4jReporterFactory}
+[m[33m2026-12-08 19:44:34,260[m [36mo.a.f.k.o.c.FlinkConfigManager[m [32m[INFO ] Enabled dynamic config updates, checking config changes every PT5M
+[m[33m2026-12-08 19:44:34,263[m [36mo.a.f.k.o.m.OperatorMetricUtils[m [32m[INFO ] Initializing operator metrics using conf: {metrics.reporter.slf4j.factory.class=org.apache.flink.metrics.slf4j.Slf4jReporterFactory, metrics.reporter.slf4j.interval=5 MINUTE, parallelism.default=1, taskmanager.numberOfTaskSlots=1, kubernetes.operator.reconcile.interval=15 s, kubernetes.operator.watched.namespaces=lab6, kubernetes.operator.observer.progress-check.interval=5 s, kubernetes.operator.health.probe.enabled=true, kubernetes.operator.health.probe.port=8085}
+[m[33m2026-12-08 19:44:34,314[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-influxdb
+[m[33m2026-12-08 19:44:34,318[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-graphite
+[m[33m2026-12-08 19:44:34,318[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-jmx
+[m[33m2026-12-08 19:44:34,319[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-prometheus
+[m[33m2026-12-08 19:44:34,319[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-statsd
+[m[33m2026-12-08 19:44:34,319[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-datadog
+[m[33m2026-12-08 19:44:34,319[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-slf4j
+[m[33m2026-12-08 19:44:34,342[m [36mo.a.f.r.m.MetricRegistryImpl  [m [32m[INFO ] Periodically reporting metrics in intervals of 5 min for reporter slf4j of type org.apache.flink.metrics.slf4j.Slf4jReporter.
+[m[33m2026-12-08 19:44:34,343[m [36mo.a.f.r.m.MetricRegistryImpl  [m [32m[INFO ] No trace reporter configured, no metrics will be exposed/reported.
+[m[33m2026-12-08 19:44:34,375[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator with 50 reconciliation threads.
+[m[33m2026-12-08 19:44:34,376[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Operator leader election is disabled.
+[m[33m2026-12-08 19:44:34,377[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator with 50 reconciliation threads.
+[m[33m2026-12-08 19:44:34,377[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Operator leader election is disabled.
+[m[33m2026-12-08 19:44:34,397[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-influxdb
+[m[33m2026-12-08 19:44:34,398[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-graphite
+[m[33m2026-12-08 19:44:34,398[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-jmx
+[m[33m2026-12-08 19:44:34,398[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-prometheus
+[m[33m2026-12-08 19:44:34,398[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-statsd
+[m[33m2026-12-08 19:44:34,398[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-datadog
+[m[33m2026-12-08 19:44:34,399[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-slf4j
+[m[33m2026-12-08 19:44:34,404[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-influxdb
+[m[33m2026-12-08 19:44:34,405[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-graphite
+[m[33m2026-12-08 19:44:34,405[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-jmx
+[m[33m2026-12-08 19:44:34,405[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-prometheus
+[m[33m2026-12-08 19:44:34,405[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-statsd
+[m[33m2026-12-08 19:44:34,405[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-datadog
+[m[33m2026-12-08 19:44:34,406[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-slf4j
+[m[33m2026-12-08 19:44:34,416[m [36mo.a.f.c.f.FileSystem          [m [32m[INFO ] Hadoop is not in the classpath/dependencies. The extended set of supported File Systems via Hadoop is not available.
+[m[33m2026-12-08 19:44:34,428[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-influxdb
+[m[33m2026-12-08 19:44:34,429[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-graphite
+[m[33m2026-12-08 19:44:34,429[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-jmx
+[m[33m2026-12-08 19:44:34,429[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-prometheus
+[m[33m2026-12-08 19:44:34,429[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-statsd
+[m[33m2026-12-08 19:44:34,429[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-datadog
+[m[33m2026-12-08 19:44:34,430[m [36mo.a.f.c.p.DefaultPluginManager[m [32m[INFO ] Plugin loader with ID not found, creating it: flink-metrics-slf4j
+[m[33m2026-12-08 19:44:34,596[m [36mDefault ConfigurationService implementation[m [33m[WARN ] Configuration for reconciler 'flinkdeploymentcontroller' was not found. Known reconcilers: None.
+[m[33m2026-12-08 19:44:34,606[m [36mDefault ConfigurationService implementation[m [32m[INFO ] Created configuration for reconciler org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController with name flinkdeploymentcontroller
+[m[33m2026-12-08 19:44:34,607[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to watch the following namespaces: [lab6].
+[m[33m2026-12-08 19:44:34,607[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to select custom resources with the null labels.
+[m[33m2026-12-08 19:44:34,732[m [36mi.j.o.Operator                [m [32m[INFO ] Registered reconciler: 'flinkdeploymentcontroller' for resource: 'class org.apache.flink.kubernetes.operator.api.FlinkDeployment' for namespace(s): [lab6]
+[m[33m2026-12-08 19:44:34,738[m [36mDefault ConfigurationService implementation[m [33m[WARN ] Configuration for reconciler 'flinksessionjobcontroller' was not found. Known reconcilers: None.
+[m[33m2026-12-08 19:44:34,739[m [36mDefault ConfigurationService implementation[m [32m[INFO ] Created configuration for reconciler org.apache.flink.kubernetes.operator.controller.FlinkSessionJobController with name flinksessionjobcontroller
+[m[33m2026-12-08 19:44:34,739[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to watch the following namespaces: [lab6].
+[m[33m2026-12-08 19:44:34,739[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to select custom resources with the null labels.
+[m[33m2026-12-08 19:44:34,816[m [36mi.j.o.Operator                [m [32m[INFO ] Registered reconciler: 'flinksessionjobcontroller' for resource: 'class org.apache.flink.kubernetes.operator.api.FlinkSessionJob' for namespace(s): [lab6]
+[m[33m2026-12-08 19:44:34,819[m [36mDefault ConfigurationService implementation[m [33m[WARN ] Configuration for reconciler 'flinkstatesnapshotcontroller' was not found. Known reconcilers: None.
+[m[33m2026-12-08 19:44:34,820[m [36mDefault ConfigurationService implementation[m [32m[INFO ] Created configuration for reconciler org.apache.flink.kubernetes.operator.controller.FlinkStateSnapshotController with name flinkstatesnapshotcontroller
+[m[33m2026-12-08 19:44:34,820[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to watch the following namespaces: [lab6].
+[m[33m2026-12-08 19:44:34,820[m [36mo.a.f.k.o.FlinkOperator       [m [32m[INFO ] Configuring operator to select custom resources with the null labels.
+[m[33m2026-12-08 19:44:34,821[m [36mi.j.o.Operator                [m [32m[INFO ] Registered reconciler: 'flinkstatesnapshotcontroller' for resource: 'class org.apache.flink.kubernetes.operator.api.FlinkStateSnapshot' for namespace(s): [lab6]
+[m[33m2026-12-08 19:44:34,822[m [36mi.j.o.Operator                [m [32m[INFO ] Operator SDK 4.9.4 (commit: 3588780) built on 2024-08-29T16:52:57.000+0000 starting...
+[m[33m2026-12-08 19:44:34,822[m [36mi.j.o.Operator                [m [32m[INFO ] Client version: 6.13.2
+[m[33m2026-12-08 19:44:34,832[m [36mi.j.o.p.Controller            [m [32m[INFO ] Starting 'flinksessionjobcontroller' controller for reconciler: org.apache.flink.kubernetes.operator.controller.FlinkSessionJobController, resource: org.apache.flink.kubernetes.operator.api.FlinkSessionJob
+[m[33m2026-12-08 19:44:34,832[m [36mi.j.o.p.Controller            [m [32m[INFO ] Starting 'flinkstatesnapshotcontroller' controller for reconciler: org.apache.flink.kubernetes.operator.controller.FlinkStateSnapshotController, resource: org.apache.flink.kubernetes.operator.api.FlinkStateSnapshot
+[m[33m2026-12-08 19:44:34,832[m [36mi.j.o.p.Controller            [m [32m[INFO ] Starting 'flinkdeploymentcontroller' controller for reconciler: org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController, resource: org.apache.flink.kubernetes.operator.api.FlinkDeployment
+[m[33m2026-12-08 19:44:34,885[m [36mi.f.k.c.d.i.VersionUsageUtils [m [33m[WARN ] The client is using resource type 'flinkdeployments' with unstable version 'v1beta1'
+[m[33m2026-12-08 19:44:34,885[m [36mi.f.k.c.d.i.VersionUsageUtils [m [33m[WARN ] The client is using resource type 'flinksessionjobs' with unstable version 'v1beta1'
+[m[33m2026-12-08 19:44:35,438[m [36mi.j.o.p.Controller            [m [32m[INFO ] 'flinkstatesnapshotcontroller' controller started
+[m[33m2026-12-08 19:44:35,496[m [36mi.j.o.p.Controller            [m [32m[INFO ] 'flinksessionjobcontroller' controller started
+[m[33m2026-12-08 19:44:35,549[m [36mi.j.o.p.Controller            [m [32m[INFO ] 'flinkdeploymentcontroller' controller started
+[m[33m2026-12-08 19:44:35,553[m [36mo.a.f.k.o.h.HealthProbe       [m [32m[INFO ] Initially unhealthy informers: []
+[m[33m2026-12-08 19:44:35,555[m [36mo.a.f.k.o.h.OperatorHealthService[m [32m[INFO ] Health probe HTTP endpoint starting...
+[m[33m2026-12-08 19:44:35,758[m [36mo.a.f.k.o.h.OperatorHealthService[m [32m[INFO ] Health probe HTTP endpoint started on port 8085
+[m[33m2026-12-08 19:44:36,069[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:36,072[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:36,072[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:36,148[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:44:48,076[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:48,076[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:48,076[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:48,144[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[taskManager.resource.cpu : 1.0 -> 0.65]), starting reconciliation.
+[m[33m2026-12-08 19:44:48,145[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in running state, ready for upgrade with savepoint
+[m[33m2026-12-08 19:44:48,165[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUSPENDED       | Suspending existing deployment.
+[m[33m2026-12-08 19:44:48,166[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Suspending job with savepoint
+[m[33m2026-12-08 19:44:48,819[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Job successfully suspended with savepoint file:/opt/flink/checkpoints/savepoints/savepoint-d67b9a-cf9487bb967c
+[m[33m2026-12-08 19:44:48,899[m [36mo.a.f.k.o.r.s.StateSnapshotReconciler[m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759088824] Snapshot fraud-stream-savepoint-upgrade-1796759088824 is marked as completed in spec, skipping triggering savepoint.
+[m[33m2026-12-08 19:44:48,901[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759088824] >>> Status[Snapshot] | COMPLETED | file:/opt/flink/checkpoints/savepoints/savepoint-d67b9a-cf9487bb967c
+[m[33m2026-12-08 19:44:48,969[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | UPGRADING       | The resource is being upgraded 
+[m[33m2026-12-08 19:44:48,977[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Skipping observe before resource is deployed during upgrade
+[m[33m2026-12-08 19:44:49,149[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with terminated application before new deployment
+[m[33m2026-12-08 19:44:49,149[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:44:49,153[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:44:50,598[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:44:50,599[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 298 seconds timeout...
+[m[33m2026-12-08 19:44:51,615[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:44:51,616[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting Kubernetes HA metadata
+[m[33m2026-12-08 19:44:51,793[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to 9b342b05fdd6db3e405ca47e0074fc30
+[m[33m2026-12-08 19:44:51,970[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:44:51,970[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:44:51,980[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:44:51,981[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:44:52,239[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:52,240[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:52,240[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:44:52,380[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:44:52,381[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:44:52,381[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:44:52,873[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:44:52,875[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:44:52,879[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:44:53,033[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | DEPLOYED        | The resource is deployed/submitted to Kubernetes, but it’s not yet considered to be stable and might be rolled back in the future 
+[m[33m2026-12-08 19:44:53,038[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:44:53,064[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:44:53,067[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:44:58,072[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:44:58,082[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:44:58,085[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:03,093[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:45:03,108[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:45:03,110[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:08,116[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:45:08,130[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:45:08,132[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:12,371[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:45:13,391[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:45:13,393[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:13,397[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:45:13,409[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment port is ready, waiting for the Flink REST API...
+[m[33m2026-12-08 19:45:13,575[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:23,580[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYED_NOT_READY
+[m[33m2026-12-08 19:45:23,580[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment is ready
+[m[33m2026-12-08 19:45:23,622[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from RECONCILING to CREATED
+[m[33m2026-12-08 19:45:23,644[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:23,645[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:23,645[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:23,797[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:38,835[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from CREATED to RUNNING
+[m[33m2026-12-08 19:45:38,909[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:38,909[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:38,910[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:39,064[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | STABLE          | The resource deployment is considered to be stable and won’t be rolled back 
+[m[33m2026-12-08 19:45:39,067[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:45:54,108[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:54,108[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:54,109[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:45:54,110[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:09,205[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:09,208[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:09,209[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:09,214[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:10,187[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:10,188[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:10,188[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:10,213[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[taskManager.resource.cpu : 0.65 -> 1.0]), starting reconciliation.
+[m[33m2026-12-08 19:46:10,213[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in running state, ready for upgrade with savepoint
+[m[33m2026-12-08 19:46:10,229[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUSPENDED       | Suspending existing deployment.
+[m[33m2026-12-08 19:46:10,230[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Suspending job with savepoint
+[m[33m2026-12-08 19:46:11,162[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Job successfully suspended with savepoint file:/opt/flink/checkpoints/savepoints/savepoint-9b342b-dc0f86710c92
+[m[33m2026-12-08 19:46:11,493[m [36mo.a.f.k.o.r.s.StateSnapshotReconciler[m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759171165] Snapshot fraud-stream-savepoint-upgrade-1796759171165 is marked as completed in spec, skipping triggering savepoint.
+[m[33m2026-12-08 19:46:11,495[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759171165] >>> Status[Snapshot] | COMPLETED | file:/opt/flink/checkpoints/savepoints/savepoint-9b342b-dc0f86710c92
+[m[33m2026-12-08 19:46:11,562[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | UPGRADING       | The resource is being upgraded 
+[m[33m2026-12-08 19:46:11,566[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Skipping observe before resource is deployed during upgrade
+[m[33m2026-12-08 19:46:11,736[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with terminated application before new deployment
+[m[33m2026-12-08 19:46:11,736[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:46:11,736[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:46:13,851[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:46:13,851[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 297 seconds timeout...
+[m[33m2026-12-08 19:46:14,869[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:46:14,869[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting Kubernetes HA metadata
+[m[33m2026-12-08 19:46:15,040[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to 4465eebc8788aacf3a5671762650509a
+[m[33m2026-12-08 19:46:15,218[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:46:15,218[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:46:15,223[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:46:15,223[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:46:15,233[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:15,233[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:15,233[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:15,287[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:46:15,287[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:46:15,287[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:46:15,483[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:46:15,483[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:46:15,485[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:46:15,653[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | DEPLOYED        | The resource is deployed/submitted to Kubernetes, but it’s not yet considered to be stable and might be rolled back in the future 
+[m[33m2026-12-08 19:46:15,657[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:15,688[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:46:15,690[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:20,697[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:20,713[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:46:20,715[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:25,718[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:25,738[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:46:25,739[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:30,744[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:30,759[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:46:30,761[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:34,966[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:34,988[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:46:34,990[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:39,994[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:46:40,001[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment port is ready, waiting for the Flink REST API...
+[m[33m2026-12-08 19:46:40,160[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:46:50,163[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYED_NOT_READY
+[m[33m2026-12-08 19:46:50,164[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment is ready
+[m[33m2026-12-08 19:46:50,210[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from RECONCILING to CREATED
+[m[33m2026-12-08 19:46:50,284[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:50,284[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:50,284[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:46:50,437[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:47:05,470[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from CREATED to RUNNING
+[m[33m2026-12-08 19:47:05,495[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:05,495[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:05,495[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:05,646[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | STABLE          | The resource deployment is considered to be stable and won’t be rolled back 
+[m[33m2026-12-08 19:47:05,647[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:47:20,687[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:20,687[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:20,687[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:20,689[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:47:35,740[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:35,741[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:35,741[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:35,743[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:47:50,779[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:50,779[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:50,780[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:47:50,781[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:48:05,822[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:05,822[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:05,823[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:05,825[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:48:20,864[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:20,864[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:20,864[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:20,866[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:48:35,907[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:35,908[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:35,908[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:35,910[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:48:47,848[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:47,849[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:47,849[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:47,872[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.state : running -> suspended]), starting reconciliation.
+[m[33m2026-12-08 19:48:47,872[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in running state, ready for upgrade with savepoint
+[m[33m2026-12-08 19:48:47,893[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUSPENDED       | Suspending existing deployment.
+[m[33m2026-12-08 19:48:47,894[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Suspending job with savepoint
+[m[33m2026-12-08 19:48:49,304[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Job successfully suspended with savepoint file:/opt/flink/checkpoints/savepoints/savepoint-4465ee-e00c747b78c0
+[m[33m2026-12-08 19:48:49,327[m [36mo.a.f.k.o.r.s.StateSnapshotReconciler[m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759329306] Snapshot fraud-stream-savepoint-upgrade-1796759329306 is marked as completed in spec, skipping triggering savepoint.
+[m[33m2026-12-08 19:48:49,328[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759329306] >>> Status[Snapshot] | COMPLETED | file:/opt/flink/checkpoints/savepoints/savepoint-4465ee-e00c747b78c0
+[m[33m2026-12-08 19:48:49,393[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | SUSPENDED       | The resource (job) has been suspended 
+[m[33m2026-12-08 19:48:49,413[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:49,413[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:49,413[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:48:49,415[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:49:04,445[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:04,446[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:04,446[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:04,448[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:49:19,477[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:19,478[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:19,479[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:19,481[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:49:34,264[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Using legacy YAML parser to load flink configuration file from /opt/flink/conf/flink-conf.yaml.
+[m[33m2026-12-08 19:49:34,265[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: parallelism.default, 1
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: taskmanager.numberOfTaskSlots, 1
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.reconcile.interval, 15 s
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.watched.namespaces, lab6
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.interval, 5 MINUTE
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.observer.progress-check.interval, 5 s
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.enabled, true
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.port, 8085
+[m[33m2026-12-08 19:49:34,266[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.factory.class, org.apache.flink.metrics.slf4j.Slf4jReporterFactory
+[m[33m2026-12-08 19:49:34,267[m [36mo.a.f.k.o.c.FlinkConfigManager[m [32m[INFO ] Default configuration did not change, nothing to do...
+[m[33m2026-12-08 19:49:34,379[m [36mo.a.f.m.s.Slf4jReporter       [m [32m[INFO ] 
+=========================== Starting metrics report ===========================
+
+-- Counters ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Count: 144
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.Count: 4
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.errors: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.POST.Count: 15
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Reconciliation.finished.Count: 33
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Failed.Count: 12
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.101.Count: 14
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.Count: 144
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.200.Count: 111
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.UPDATED.Count: 3
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Reconciliation.Count: 33
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.PUT.Count: 65
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.PATCH.Count: 5
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.balanced: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.DELETE.Count: 4
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.201.Count: 7
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.409.Count: 8
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.GET.Count: 55
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.scalings: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.404.Count: 4
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+
+-- Gauges ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.Count: 52
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.FlinkMinorVersion.1_18.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Used: 67066184
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.TRIGGER_PENDING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Max: -1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.IN_PROGRESS.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Max: -1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.ABANDONED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.Count: 5
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Used: 75648824
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.DEPLOYED_NOT_READY.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Max: 129761280
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.Time: 242
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.Time: 559
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.ERROR.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Threads.Count: 103
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.IN_PROGRESS.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.MISSING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.CPU.Load: 8.389627873280678E-4
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.ResourceUsage.Memory: 1879048192
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.ResourceUsage.Cpu: 1.5
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.UPGRADING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Used: 109853200
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.TRIGGER_PENDING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.Count: 47
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.DEPLOYED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Committed: 112222208
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.COMPLETED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLING_BACK.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.DEPLOYING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.MemoryUsed: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.SUSPENDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.ClassLoader.ClassesLoaded: 12855
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.STABLE.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.ClassLoader.ClassesUnloaded: 220
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.TotalCapacity: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.Count: 6
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.COMPLETED.Count: 6
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Committed: 115343360
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.TotalCapacity: 20986629
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.ABANDONED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.Count: 16
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.READY.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.MemoryUsed: 20986630
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.CREATED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLED_BACK.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.Time: 317
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Committed: 78774272
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.FlinkVersion.1_18_1.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.CPU.Time: 16340000000
+
+-- Meters ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.TimeMsPerSecond: 0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.409.NumPerSecond: 0.016666666666666666
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.NumPerSecond: 0.2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.200.NumPerSecond: 0.13333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.201.NumPerSecond: 0.03333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.TimeMsPerSecond: 0.21666666666666667
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Failed.NumPerSecond: 0.03333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.101.NumPerSecond: 0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.404.NumPerSecond: 0.016666666666666666
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.TimeMsPerSecond: 0.21666666666666667
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.NumPerSecond: 0.2
+
+-- Histograms ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Stabilization.TimeSeconds: count=2, min=46, max=49, mean=47.5, stddev=2.1213203435596424, p50=47.5, p75=49.0, p95=49.0, p98=49.0, p99=49.0, p999=49.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Rollback.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.CREATED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Resume.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.FAILED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Stabilization.TimeSeconds: count=2, min=46, max=49, mean=47.5, stddev=2.1213203435596424, p50=47.5, p75=49.0, p95=49.0, p98=49.0, p99=49.0, p999=49.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Upgrade.TimeSeconds: count=2, min=51, max=55, mean=53.0, stddev=2.8284271247461903, p50=53.0, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.ROLLING_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Suspend.TimeSeconds: count=3, min=0, max=1, mean=0.6666666666666666, stddev=0.5773502691896257, p50=1.0, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.UPGRADING.TimeSeconds: count=2, min=2, max=3, mean=2.5, stddev=0.7071067811865476, p50=2.5, p75=3.0, p95=3.0, p98=3.0, p99=3.0, p999=3.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Resume.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.CREATED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.TimeNanos: count=144, min=2859800, max=312348600, mean=3.045092222222221E7, stddev=3.3482021335211087E7, p50=1.38113E7, p75=4.970135E7, p95=5.8885525E7, p98=9.163964999999994E7, p99=2.1732115500000238E8, p999=3.123486E8
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Submission.TimeSeconds: count=2, min=0, max=1, mean=0.5, stddev=0.7071067811865476, p50=0.5, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.ROLLED_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.UPGRADING.TimeSeconds: count=2, min=2, max=3, mean=2.5, stddev=0.7071067811865476, p50=2.5, p75=3.0, p95=3.0, p98=3.0, p99=3.0, p999=3.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.FAILED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.STABLE.TimeSeconds: count=1, min=102, max=102, mean=102.0, stddev=0.0, p50=102.0, p75=102.0, p95=102.0, p98=102.0, p99=102.0, p999=102.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.DEPLOYED.TimeSeconds: count=2, min=45, max=49, mean=47.0, stddev=2.8284271247461903, p50=47.0, p75=49.0, p95=49.0, p98=49.0, p99=49.0, p999=49.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Submission.TimeSeconds: count=2, min=0, max=1, mean=0.5, stddev=0.7071067811865476, p50=0.5, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.SUSPENDED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Rollback.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLING_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Upgrade.TimeSeconds: count=2, min=51, max=55, mean=53.0, stddev=2.8284271247461903, p50=53.0, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLED_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.SUSPENDED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.STABLE.TimeSeconds: count=1, min=102, max=102, mean=102.0, stddev=0.0, p50=102.0, p75=102.0, p95=102.0, p98=102.0, p99=102.0, p999=102.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.JOSDK.reconcile.both.TimeSeconds: count=3, min=0, max=0, mean=0.0, stddev=0.0, p50=0.0, p75=0.0, p95=0.0, p98=0.0, p99=0.0, p999=0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.JOSDK.reconcile.resource.TimeSeconds: count=36, min=0, max=4, mean=0.30555555555555547, stddev=0.9507724512038903, p50=0.0, p75=0.0, p95=4.0, p98=4.0, p99=4.0, p999=4.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Suspend.TimeSeconds: count=3, min=0, max=1, mean=0.6666666666666666, stddev=0.5773502691896257, p50=1.0, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.DEPLOYED.TimeSeconds: count=2, min=45, max=49, mean=47.0, stddev=2.8284271247461903, p50=47.0, p75=49.0, p95=49.0, p98=49.0, p99=49.0, p999=49.0
+
+=========================== Finished metrics report ===========================
+
+[m[33m2026-12-08 19:49:34,508[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:34,508[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:34,509[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:34,670[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:49:49,697[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:49,698[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:49,698[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:49:49,704[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:04,731[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:04,731[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:04,731[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:04,733[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:14,699[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:14,700[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:14,700[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:14,716[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.state : suspended -> running]), starting reconciliation.
+[m[33m2026-12-08 19:50:14,888[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | UPGRADING       | The resource is being upgraded 
+[m[33m2026-12-08 19:50:14,888[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with terminated application before new deployment
+[m[33m2026-12-08 19:50:14,888[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:50:14,889[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:50:16,526[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:50:16,527[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 298 seconds timeout...
+[m[33m2026-12-08 19:50:16,612[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:50:16,612[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting Kubernetes HA metadata
+[m[33m2026-12-08 19:50:16,768[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to 2236b03355dc5beec95460983c45631e
+[m[33m2026-12-08 19:50:16,935[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:50:16,935[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:50:16,940[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:50:16,940[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:50:16,963[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:16,963[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:16,964[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:17,015[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:50:17,015[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:50:17,015[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:50:17,212[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:50:17,212[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:50:17,215[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:50:17,366[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | DEPLOYED        | The resource is deployed/submitted to Kubernetes, but it’s not yet considered to be stable and might be rolled back in the future 
+[m[33m2026-12-08 19:50:17,369[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:17,383[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:50:17,385[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:22,388[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:22,397[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:50:22,399[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:27,402[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:27,415[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:50:27,417[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:32,420[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:32,435[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:50:32,436[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:36,577[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:36,594[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:50:36,595[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:41,599[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:50:41,604[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment port is ready, waiting for the Flink REST API...
+[m[33m2026-12-08 19:50:41,756[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:50:51,762[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYED_NOT_READY
+[m[33m2026-12-08 19:50:51,762[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment is ready
+[m[33m2026-12-08 19:50:51,811[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from RECONCILING to CREATED
+[m[33m2026-12-08 19:50:51,940[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:51,940[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:51,940[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:50:52,095[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:51:07,240[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from CREATED to RUNNING
+[m[33m2026-12-08 19:51:07,275[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:07,276[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:07,276[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:07,448[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | STABLE          | The resource deployment is considered to be stable and won’t be rolled back 
+[m[33m2026-12-08 19:51:07,463[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:51:22,514[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:22,515[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:22,515[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:22,516[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:51:24,050[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:24,051[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:24,051[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:24,072[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.state : running -> suspended]), starting reconciliation.
+[m[33m2026-12-08 19:51:24,073[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in running state, ready for upgrade with savepoint
+[m[33m2026-12-08 19:51:24,093[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUSPENDED       | Suspending existing deployment.
+[m[33m2026-12-08 19:51:24,094[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Suspending job with savepoint
+[m[33m2026-12-08 19:51:25,115[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Job successfully suspended with savepoint file:/opt/flink/checkpoints/savepoints/savepoint-2236b0-e51cf4ea347e
+[m[33m2026-12-08 19:51:25,193[m [36mo.a.f.k.o.r.s.StateSnapshotReconciler[m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759485118] Snapshot fraud-stream-savepoint-upgrade-1796759485118 is marked as completed in spec, skipping triggering savepoint.
+[m[33m2026-12-08 19:51:25,197[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759485118] >>> Status[Snapshot] | COMPLETED | file:/opt/flink/checkpoints/savepoints/savepoint-2236b0-e51cf4ea347e
+[m[33m2026-12-08 19:51:25,251[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | SUSPENDED       | The resource (job) has been suspended 
+[m[33m2026-12-08 19:51:25,342[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:25,344[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:25,344[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:25,351[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:51:40,414[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:40,414[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:40,415[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:40,416[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:51:55,445[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:55,446[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:55,446[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:51:55,455[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:52:10,527[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:10,528[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:10,528[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:10,695[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:52:25,726[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:25,726[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:25,727[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:25,731[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:52:40,775[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:40,775[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:40,776[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:40,783[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:52:55,816[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:55,816[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:55,816[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:52:55,818[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:01,390[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:01,390[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:01,391[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:01,404[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.state : suspended -> running]), starting reconciliation.
+[m[33m2026-12-08 19:53:01,571[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | UPGRADING       | The resource is being upgraded 
+[m[33m2026-12-08 19:53:01,571[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with terminated application before new deployment
+[m[33m2026-12-08 19:53:01,572[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:53:01,572[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:53:03,553[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:53:03,554[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 298 seconds timeout...
+[m[33m2026-12-08 19:53:03,635[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:53:03,635[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting Kubernetes HA metadata
+[m[33m2026-12-08 19:53:03,797[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to 04c16edd532b8504e9154b0acf869088
+[m[33m2026-12-08 19:53:03,965[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:53:03,965[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:53:03,971[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:53:03,971[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:53:03,987[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:03,987[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:03,987[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:04,049[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:53:04,049[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:53:04,049[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:53:04,304[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:53:04,305[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:53:04,308[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:53:04,459[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | DEPLOYED        | The resource is deployed/submitted to Kubernetes, but it’s not yet considered to be stable and might be rolled back in the future 
+[m[33m2026-12-08 19:53:04,461[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:04,474[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:04,475[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:09,479[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:09,489[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:09,491[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:14,495[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:14,547[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:14,549[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:19,553[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:19,570[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:19,573[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:24,578[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:24,594[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:24,598[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:25,898[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:25,917[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:53:25,919[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:30,924[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:53:30,934[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment port is ready, waiting for the Flink REST API...
+[m[33m2026-12-08 19:53:31,087[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:41,090[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYED_NOT_READY
+[m[33m2026-12-08 19:53:41,090[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment is ready
+[m[33m2026-12-08 19:53:41,185[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from RECONCILING to CREATED
+[m[33m2026-12-08 19:53:41,329[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:41,329[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:41,329[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:41,482[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:53:56,522[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from CREATED to RUNNING
+[m[33m2026-12-08 19:53:56,541[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:56,541[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:56,541[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:53:56,689[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | STABLE          | The resource deployment is considered to be stable and won’t be rolled back 
+[m[33m2026-12-08 19:53:56,691[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:11,723[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:11,723[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:11,724[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:11,725[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:26,763[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:26,763[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:26,763[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:26,766[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:34,261[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Using legacy YAML parser to load flink configuration file from /opt/flink/conf/flink-conf.yaml.
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: parallelism.default, 1
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: taskmanager.numberOfTaskSlots, 1
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.reconcile.interval, 15 s
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.watched.namespaces, lab6
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.interval, 5 MINUTE
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.observer.progress-check.interval, 5 s
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.enabled, true
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.health.probe.port, 8085
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.c.GlobalConfiguration   [m [32m[INFO ] Loading configuration property: kubernetes.operator.metrics.reporter.slf4j.factory.class, org.apache.flink.metrics.slf4j.Slf4jReporterFactory
+[m[33m2026-12-08 19:54:34,262[m [36mo.a.f.k.o.c.FlinkConfigManager[m [32m[INFO ] Default configuration did not change, nothing to do...
+[m[33m2026-12-08 19:54:34,387[m [36mo.a.f.m.s.Slf4jReporter       [m [32m[INFO ] 
+=========================== Starting metrics report ===========================
+
+-- Counters ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759485118.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Reconciliation.finished.Count: 66
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759485118.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.101.Count: 28
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.Count: 263
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.200.Count: 202
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.UPDATED.Count: 6
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.PATCH.Count: 8
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.scalings: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Count: 263
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.Count: 7
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.errors: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Reconciliation.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759088824.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.POST.Count: 26
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Failed.Count: 22
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758261117.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759485118.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 2
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758319671.FlinkStateSnapshot.JOSDK.Reconciliation.finished.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759485118.FlinkStateSnapshot.JOSDK.Resource.Event.UPDATED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759171165.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Reconciliation.Count: 66
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.PUT.Count: 125
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.AutoScaler.balanced: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.DELETE.Count: 8
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.201.Count: 11
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.409.Count: 15
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.GET.Count: 96
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759329306.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.404.Count: 7
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796759485118.FlinkStateSnapshot.JOSDK.Resource.Event.ADDED.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream-savepoint-upgrade-1796758483573.FlinkStateSnapshot.JOSDK.Resource.Event.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.resource.lab6.fraud-stream.FlinkDeployment.JOSDK.Resource.Event.ADDED.Count: 1
+
+-- Gauges ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.Count: 56
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.FlinkMinorVersion.1_18.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Used: 70771184
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.TRIGGER_PENDING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Max: -1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.IN_PROGRESS.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Max: -1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.ABANDONED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.Count: 5
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Used: 77726352
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.DEPLOYED_NOT_READY.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Max: 129761280
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.Time: 306
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.Time: 623
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.ERROR.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Threads.Count: 109
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.IN_PROGRESS.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.MISSING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.CPU.Load: 0.001369828192476395
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.ResourceUsage.Memory: 1879048192
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.ResourceUsage.Cpu: 1.5
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.UPGRADING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Used: 117840480
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.TRIGGER_PENDING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.Count: 51
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.DEPLOYED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.FAILED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Heap.Committed: 112222208
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Checkpoint.State.COMPLETED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLING_BACK.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.DEPLOYING.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.MemoryUsed: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.SUSPENDED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.ClassLoader.ClassesLoaded: 13035
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.STABLE.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.ClassLoader.ClassesUnloaded: 220
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Mapped.TotalCapacity: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.Count: 7
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.COMPLETED.Count: 7
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.NonHeap.Committed: 123666432
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.TotalCapacity: 20990277
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.Savepoint.State.ABANDONED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.Count: 19
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.JmDeploymentStatus.READY.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Direct.MemoryUsed: 20990278
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.CREATED.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLED_BACK.Count: 0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.Time: 317
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.Memory.Metaspace.Committed: 81133568
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.FlinkVersion.1_18_1.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Count: 1
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.CPU.Time: 21200000000
+
+-- Meters ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.MarkSweepCompact.TimeMsPerSecond: 0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.409.NumPerSecond: 0.03333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.NumPerSecond: 0.26666666666666666
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.200.NumPerSecond: 0.21666666666666667
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.201.NumPerSecond: 0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.All.TimeMsPerSecond: 0.08333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.Failed.NumPerSecond: 0.03333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.101.NumPerSecond: 0.016666666666666666
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.404.NumPerSecond: 0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.Status.JVM.GarbageCollector.Copy.TimeMsPerSecond: 0.08333333333333333
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpRequest.NumPerSecond: 0.26666666666666666
+
+-- Histograms ---------------------------------------------------------------------
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Stabilization.TimeSeconds: count=4, min=46, max=52, mean=49.25, stddev=2.499999999999999, p50=49.5, p75=51.5, p95=52.0, p98=52.0, p99=52.0, p999=52.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Rollback.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.CREATED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Resume.TimeSeconds: count=2, min=52, max=55, mean=53.5, stddev=2.1213203435596424, p50=53.5, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.FAILED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Stabilization.TimeSeconds: count=4, min=46, max=52, mean=49.25, stddev=2.499999999999999, p50=49.5, p75=51.5, p95=52.0, p98=52.0, p99=52.0, p999=52.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Upgrade.TimeSeconds: count=2, min=51, max=55, mean=53.0, stddev=2.8284271247461903, p50=53.0, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.ROLLING_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Suspend.TimeSeconds: count=4, min=0, max=1, mean=0.75, stddev=0.5, p50=1.0, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.UPGRADING.TimeSeconds: count=4, min=2, max=3, mean=2.25, stddev=0.5, p50=2.0, p75=2.75, p95=3.0, p98=3.0, p99=3.0, p999=3.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Resume.TimeSeconds: count=2, min=52, max=55, mean=53.5, stddev=2.1213203435596424, p50=53.5, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.CREATED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.KubeClient.HttpResponse.TimeNanos: count=263, min=2740800, max=312348600, mean=3.0491756273764245E7, stddev=2.8527622468166012E7, p50=3.846E7, p75=4.91671E7, p95=5.550176E7, p98=7.380166399999961E7, p99=9.439474000000015E7, p999=3.123486E8
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Submission.TimeSeconds: count=4, min=0, max=1, mean=0.25, stddev=0.5, p50=0.0, p75=0.75, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.ROLLED_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.UPGRADING.TimeSeconds: count=4, min=2, max=3, mean=2.25, stddev=0.5, p50=2.0, p75=2.75, p95=3.0, p98=3.0, p99=3.0, p999=3.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.FAILED.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.STABLE.TimeSeconds: count=2, min=16, max=102, mean=59.0, stddev=60.81118318204309, p50=59.0, p75=102.0, p95=102.0, p98=102.0, p99=102.0, p999=102.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.DEPLOYED.TimeSeconds: count=4, min=45, max=52, mean=48.75, stddev=2.872281323269015, p50=49.0, p75=51.25, p95=52.0, p98=52.0, p99=52.0, p999=52.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Submission.TimeSeconds: count=4, min=0, max=1, mean=0.25, stddev=0.5, p50=0.0, p75=0.75, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.SUSPENDED.TimeSeconds: count=2, min=85, max=96, mean=90.5, stddev=7.7781745930520225, p50=90.5, p75=96.0, p95=96.0, p98=96.0, p99=96.0, p999=96.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.Transition.Rollback.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLING_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Upgrade.TimeSeconds: count=2, min=51, max=55, mean=53.0, stddev=2.8284271247461903, p50=53.0, p75=55.0, p95=55.0, p98=55.0, p99=55.0, p999=55.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.ROLLED_BACK.TimeSeconds: count=0, min=0, max=0, mean=NaN, stddev=NaN, p50=NaN, p75=NaN, p95=NaN, p98=NaN, p99=NaN, p999=NaN
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.SUSPENDED.TimeSeconds: count=2, min=85, max=96, mean=90.5, stddev=7.7781745930520225, p50=90.5, p75=96.0, p95=96.0, p98=96.0, p99=96.0, p999=96.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.State.STABLE.TimeSeconds: count=2, min=16, max=102, mean=59.0, stddev=60.81118318204309, p50=59.0, p75=102.0, p95=102.0, p98=102.0, p99=102.0, p999=102.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.JOSDK.reconcile.both.TimeSeconds: count=4, min=0, max=0, mean=0.0, stddev=0.0, p50=0.0, p75=0.0, p95=0.0, p98=0.0, p99=0.0, p999=0.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkStateSnapshot.JOSDK.reconcile.resource.TimeSeconds: count=69, min=0, max=4, mean=0.2463768115942028, stddev=0.8117844741035437, p50=0.0, p75=0.0, p95=2.5, p98=4.0, p99=4.0, p999=4.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.system.FlinkDeployment.Lifecycle.Transition.Suspend.TimeSeconds: count=4, min=0, max=1, mean=0.75, stddev=0.5, p50=1.0, p75=1.0, p95=1.0, p98=1.0, p99=1.0, p999=1.0
+flink-kubernetes-operator-7d46c99459-hdhvb.k8soperator.lab6.flink-kubernetes-operator.namespace.lab6.FlinkDeployment.Lifecycle.State.DEPLOYED.TimeSeconds: count=4, min=45, max=52, mean=48.75, stddev=2.872281323269015, p50=49.0, p75=51.25, p95=52.0, p98=52.0, p99=52.0, p999=52.0
+
+=========================== Finished metrics report ===========================
+
+[m[33m2026-12-08 19:54:41,803[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:41,803[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:41,803[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:41,805[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:42,621[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:42,621[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:42,621[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:42,637[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SPECCHANGED     | UPGRADE change(s) detected (Diff: FlinkDeploymentSpec[job.jarURI : local:///opt/flink/usrlib/streaming-fraud.jar -> local:///opt/flink/usrlib/not-a-real-job.jar]), starting reconciliation.
+[m[33m2026-12-08 19:54:42,637[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in running state, ready for upgrade with savepoint
+[m[33m2026-12-08 19:54:42,651[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUSPENDED       | Suspending existing deployment.
+[m[33m2026-12-08 19:54:42,652[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Suspending job with savepoint
+[m[33m2026-12-08 19:54:43,432[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Job successfully suspended with savepoint file:/opt/flink/checkpoints/savepoints/savepoint-04c16e-381a00d0cb30
+[m[33m2026-12-08 19:54:43,497[m [36mo.a.f.k.o.r.s.StateSnapshotReconciler[m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759683436] Snapshot fraud-stream-savepoint-upgrade-1796759683436 is marked as completed in spec, skipping triggering savepoint.
+[m[33m2026-12-08 19:54:43,497[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream-savepoint-upgrade-1796759683436] >>> Status[Snapshot] | COMPLETED | file:/opt/flink/checkpoints/savepoints/savepoint-04c16e-381a00d0cb30
+[m[33m2026-12-08 19:54:43,555[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | UPGRADING       | The resource is being upgraded 
+[m[33m2026-12-08 19:54:43,557[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Skipping observe before resource is deployed during upgrade
+[m[33m2026-12-08 19:54:43,711[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with terminated application before new deployment
+[m[33m2026-12-08 19:54:43,711[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:54:43,711[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:54:45,086[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:54:45,087[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 298 seconds timeout...
+[m[33m2026-12-08 19:54:46,100[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:54:46,103[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting Kubernetes HA metadata
+[m[33m2026-12-08 19:54:46,261[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to bb963dfbfe3dabf4f8bb233b3f70160e
+[m[33m2026-12-08 19:54:46,420[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:54:46,421[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:54:46,425[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:54:46,425[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:54:46,432[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:46,432[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:46,433[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:54:46,488[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:54:46,488[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:54:46,488[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:54:46,637[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:54:46,637[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:54:46,640[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:54:46,788[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | DEPLOYED        | The resource is deployed/submitted to Kubernetes, but it’s not yet considered to be stable and might be rolled back in the future 
+[m[33m2026-12-08 19:54:46,790[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:54:46,800[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:54:46,801[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:51,805[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:54:51,818[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:54:51,820[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:54:56,823[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:54:56,840[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:54:56,841[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:55:01,844[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:55:01,855[m [36mo.a.f.k.o.c.FlinkDeploymentController[m [1;31m[ERROR][lab6/fraud-stream] Flink Deployment failed
+org.apache.flink.kubernetes.operator.exception.DeploymentFailedException: back-off 10s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.checkContainerBackoff(AbstractFlinkDeploymentObserver.java:181)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeJmDeployment(AbstractFlinkDeploymentObserver.java:135)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeInternal(AbstractFlinkDeploymentObserver.java:66)
+	at org.apache.flink.kubernetes.operator.observer.AbstractFlinkResourceObserver.observe(AbstractFlinkResourceObserver.java:49)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:145)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:61)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:153)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:111)
+	at org.apache.flink.kubernetes.operator.metrics.OperatorJosdkMetrics.timeControllerExecution(OperatorJosdkMetrics.java:80)
+	at io.javaoperatorsdk.operator.processing.Controller.reconcile(Controller.java:110)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.reconcileExecution(ReconciliationDispatcher.java:136)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleReconcile(ReconciliationDispatcher.java:117)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleDispatch(ReconciliationDispatcher.java:91)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleExecution(ReconciliationDispatcher.java:64)
+	at io.javaoperatorsdk.operator.processing.event.EventProcessor$ReconcilerExecutor.run(EventProcessor.java:452)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[m[33m2026-12-08 19:55:01,888[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Warning | CRASHLOOPBACKOFF | back-off 10s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+[m[33m2026-12-08 19:55:17,038[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: ERROR
+[m[33m2026-12-08 19:55:17,049[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:55:17,208[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:55:22,211[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:55:22,221[m [36mo.a.f.k.o.c.FlinkDeploymentController[m [1;31m[ERROR][lab6/fraud-stream] Flink Deployment failed
+org.apache.flink.kubernetes.operator.exception.DeploymentFailedException: back-off 20s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.checkContainerBackoff(AbstractFlinkDeploymentObserver.java:181)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeJmDeployment(AbstractFlinkDeploymentObserver.java:135)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeInternal(AbstractFlinkDeploymentObserver.java:66)
+	at org.apache.flink.kubernetes.operator.observer.AbstractFlinkResourceObserver.observe(AbstractFlinkResourceObserver.java:49)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:145)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:61)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:153)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:111)
+	at org.apache.flink.kubernetes.operator.metrics.OperatorJosdkMetrics.timeControllerExecution(OperatorJosdkMetrics.java:80)
+	at io.javaoperatorsdk.operator.processing.Controller.reconcile(Controller.java:110)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.reconcileExecution(ReconciliationDispatcher.java:136)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleReconcile(ReconciliationDispatcher.java:117)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleDispatch(ReconciliationDispatcher.java:91)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleExecution(ReconciliationDispatcher.java:64)
+	at io.javaoperatorsdk.operator.processing.event.EventProcessor$ReconcilerExecutor.run(EventProcessor.java:452)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[m[33m2026-12-08 19:55:22,232[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Warning | CRASHLOOPBACKOFF | back-off 20s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+[m[33m2026-12-08 19:55:37,386[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: ERROR
+[m[33m2026-12-08 19:55:37,395[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:55:52,397[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: ERROR
+[m[33m2026-12-08 19:55:52,411[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:55:52,564[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:55:57,566[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:55:57,588[m [36mo.a.f.k.o.c.FlinkDeploymentController[m [1;31m[ERROR][lab6/fraud-stream] Flink Deployment failed
+org.apache.flink.kubernetes.operator.exception.DeploymentFailedException: back-off 40s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.checkContainerBackoff(AbstractFlinkDeploymentObserver.java:181)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeJmDeployment(AbstractFlinkDeploymentObserver.java:135)
+	at org.apache.flink.kubernetes.operator.observer.deployment.AbstractFlinkDeploymentObserver.observeInternal(AbstractFlinkDeploymentObserver.java:66)
+	at org.apache.flink.kubernetes.operator.observer.AbstractFlinkResourceObserver.observe(AbstractFlinkResourceObserver.java:49)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:145)
+	at org.apache.flink.kubernetes.operator.controller.FlinkDeploymentController.reconcile(FlinkDeploymentController.java:61)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:153)
+	at io.javaoperatorsdk.operator.processing.Controller$1.execute(Controller.java:111)
+	at org.apache.flink.kubernetes.operator.metrics.OperatorJosdkMetrics.timeControllerExecution(OperatorJosdkMetrics.java:80)
+	at io.javaoperatorsdk.operator.processing.Controller.reconcile(Controller.java:110)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.reconcileExecution(ReconciliationDispatcher.java:136)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleReconcile(ReconciliationDispatcher.java:117)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleDispatch(ReconciliationDispatcher.java:91)
+	at io.javaoperatorsdk.operator.processing.event.ReconciliationDispatcher.handleExecution(ReconciliationDispatcher.java:64)
+	at io.javaoperatorsdk.operator.processing.event.EventProcessor$ReconcilerExecutor.run(EventProcessor.java:452)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[m[33m2026-12-08 19:55:57,612[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Warning | CRASHLOOPBACKOFF | back-off 40s restarting failed container=flink-main-container pod=fraud-stream-789f548dd5-smqzd_lab6(64dcf91a-74d6-4d13-a48c-5a989d955f7b)
+[m[33m2026-12-08 19:56:12,766[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: ERROR
+[m[33m2026-12-08 19:56:12,779[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:27,782[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: ERROR
+[m[33m2026-12-08 19:56:27,800[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [33m[WARN ][lab6/fraud-stream] Rolling back failed deployment.
+[m[33m2026-12-08 19:56:27,814[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | ROLLBACK        | Rolling back failed deployment.
+[m[33m2026-12-08 19:56:27,825[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting cluster with Foreground propagation
+[m[33m2026-12-08 19:56:27,825[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Scaling JobManager Deployment to zero with 60 seconds timeout...
+[m[33m2026-12-08 19:56:28,388[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Scaling JobManager Deployment to zero
+[m[33m2026-12-08 19:56:28,388[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deleting JobManager Deployment with 299 seconds timeout...
+[m[33m2026-12-08 19:56:28,456[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Completed Deleting JobManager Deployment
+[m[33m2026-12-08 19:56:28,456[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Keeping HA metadata for last-state restore
+[m[33m2026-12-08 19:56:28,456[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Deleted application cluster that never started.
+[m[33m2026-12-08 19:56:28,461[m [36mo.a.f.k.o.r.d.AbstractJobReconciler[m [32m[INFO ][lab6/fraud-stream] Job is in terminal state, ready for upgrade from observed latest state
+[m[33m2026-12-08 19:56:28,610[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | ROLLING_BACK    | The resource is being rolled back to the last stable spec 
+[m[33m2026-12-08 19:56:28,611[m [36mo.a.f.k.o.r.d.ApplicationReconciler[m [32m[INFO ][lab6/fraud-stream] Assigning JobId override to 983f4d22d4437e4b77309afea94426a1
+[m[33m2026-12-08 19:56:28,773[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | SUBMIT          | Starting deployment
+[m[33m2026-12-08 19:56:28,773[m [36mo.a.f.k.o.s.AbstractFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:56:28,776[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Deploying application cluster
+[m[33m2026-12-08 19:56:28,777[m [36mo.a.f.c.d.a.c.ApplicationClusterDeployer[m [32m[INFO ][lab6/fraud-stream] Submitting application in 'Application Mode'.
+[m[33m2026-12-08 19:56:28,783[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:56:28,783[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:56:28,783[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:56:28,835[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration blob.server.port will be set to 6124
+[m[33m2026-12-08 19:56:28,835[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration taskmanager.rpc.port will be set to 6122
+[m[33m2026-12-08 19:56:28,835[m [36mo.a.f.k.u.KubernetesUtils     [m [32m[INFO ][lab6/fraud-stream] Kubernetes deployment requires a fixed port. Configuration high-availability.jobmanager.port will be set to 6123
+[m[33m2026-12-08 19:56:28,983[m [36mo.a.f.k.KubernetesClusterDescriptor[m [33m[WARN ][lab6/fraud-stream] Please note that Flink client operations(e.g. cancel, list, stop, savepoint, etc.) won't work from outside the Kubernetes cluster since 'kubernetes.rest-service.exposed.type' has been set to ClusterIP.
+[m[33m2026-12-08 19:56:28,983[m [36mo.a.f.k.KubernetesClusterDescriptor[m [32m[INFO ][lab6/fraud-stream] Create flink application cluster fraud-stream successfully, JobManager Web Interface: http://fraud-stream-rest.lab6:8081
+[m[33m2026-12-08 19:56:28,988[m [36mo.a.f.k.o.s.NativeFlinkService[m [32m[INFO ][lab6/fraud-stream] Application cluster successfully deployed
+[m[33m2026-12-08 19:56:29,133[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Status[Job]      | Info    | ROLLED_BACK     | The resource is deployed with the last stable spec 
+[m[33m2026-12-08 19:56:29,136[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:29,146[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:56:29,147[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:34,150[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:34,159[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:56:34,164[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:39,167[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:39,179[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:56:39,180[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:44,183[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:44,191[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:56:44,192[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:48,877[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:48,895[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager is being deployed
+[m[33m2026-12-08 19:56:48,896[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:56:53,899[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYING
+[m[33m2026-12-08 19:56:53,904[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment port is ready, waiting for the Flink REST API...
+[m[33m2026-12-08 19:56:54,054[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...
+[m[33m2026-12-08 19:57:04,057[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] Observing JobManager deployment. Previous status: DEPLOYED_NOT_READY
+[m[33m2026-12-08 19:57:04,057[m [36mo.a.f.k.o.o.d.ApplicationObserver[m [32m[INFO ][lab6/fraud-stream] JobManager deployment is ready
+[m[33m2026-12-08 19:57:04,106[m [36mo.a.f.k.o.l.AuditUtils        [m [32m[INFO ][lab6/fraud-stream] >>> Event[Job]       | Info    | JOBSTATUSCHANGED | Job status changed from RECONCILING to RUNNING
+[m[33m2026-12-08 19:57:04,260[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (76.800mb (80530638 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:57:04,260[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction jvm overhead memory (102.400mb (107374184 bytes)) is less than its min value 192.000mb (201326592 bytes), min value will be used instead
+[m[33m2026-12-08 19:57:04,260[m [36mo.a.f.r.u.c.m.ProcessMemoryUtils[m [32m[INFO ][lab6/fraud-stream] The derived from fraction network memory (57.600mb (60397978 bytes)) is less than its min value 64.000mb (67108864 bytes), min value will be used instead
+[m[33m2026-12-08 19:57:04,411[m [36mo.a.f.k.o.r.d.AbstractFlinkResourceReconciler[m [32m[INFO ][lab6/fraud-stream] Resource fully reconciled, nothing to do...

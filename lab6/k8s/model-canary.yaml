@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lab6-model-stable, namespace: lab6}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: lab6-model-stable}}
+  template:
+    metadata: {labels: {app: lab6-model-stable}}
+    spec:
+      containers:
+        - name: model
+          image: lab5-spark:latest
+          imagePullPolicy: IfNotPresent
+          command: [python3, /lab6/model_server.py]
+          env: [{name: MODEL_VERSION, value: stable}]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 2}
+          resources: {requests: {cpu: 50m, memory: 100Mi}, limits: {cpu: 500m, memory: 256Mi}}
+          volumeMounts: [{name: app, mountPath: /lab6}]
+      volumes: [{name: app, configMap: {name: lab6-model-canary-files}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: lab6-model-stable, namespace: lab6}
+spec:
+  selector: {app: lab6-model-stable}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lab6-model-candidate, namespace: lab6}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: lab6-model-candidate}}
+  template:
+    metadata: {labels: {app: lab6-model-candidate}}
+    spec:
+      containers:
+        - name: model
+          image: lab5-spark:latest
+          imagePullPolicy: IfNotPresent
+          command: [python3, /lab6/model_server.py]
+          env: [{name: MODEL_VERSION, value: candidate}, {name: FAIL_PREDICTION, value: 'false'}]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /health, port: 8080}, periodSeconds: 2}
+          resources: {requests: {cpu: 50m, memory: 100Mi}, limits: {cpu: 500m, memory: 256Mi}}
+          volumeMounts: [{name: app, mountPath: /lab6}]
+      volumes: [{name: app, configMap: {name: lab6-model-canary-files}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: lab6-model-candidate, namespace: lab6}
+spec:
+  selector: {app: lab6-model-candidate}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lab6-model-router, namespace: lab6}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: lab6-model-router}}
+  template:
+    metadata: {labels: {app: lab6-model-router}}
+    spec:
+      containers:
+        - name: router
+          image: lab6-runner:2
+          imagePullPolicy: IfNotPresent
+          command: [python, /lab6/canary_router.py]
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /status, port: 8080}, periodSeconds: 2}
+          resources: {requests: {cpu: 20m, memory: 32Mi}, limits: {cpu: 300m, memory: 96Mi}}
+          volumeMounts: [{name: app, mountPath: /lab6}]
+      volumes: [{name: app, configMap: {name: lab6-model-canary-files}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: lab6-model-router, namespace: lab6}
+spec:
+  selector: {app: lab6-model-router}
+  ports: [{port: 8080, targetPort: 8080}]

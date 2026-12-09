@@ -1,0 +1,8 @@
+{
+  "version_0": 0,
+  "rows_version_0": 50,
+  "latest_version": 1,
+  "rows_latest": 100,
+  "source": "lab5/flink/models/replay.jsonl",
+  "scope": "local Delta Lake, delta-rs"
+}

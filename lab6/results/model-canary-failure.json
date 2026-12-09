@@ -1,0 +1,10 @@
+{
+  "candidate_failure_fell_back_to_stable": true,
+  "status": {
+    "weight_percent": 0,
+    "candidate_requests": 6,
+    "stable_requests": 95,
+    "rollbacks": 1
+  },
+  "subsequent_stable_requests": 20
+}

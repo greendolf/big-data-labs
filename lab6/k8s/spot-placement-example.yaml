@@ -1,0 +1,16 @@
+# Example only: labels and taints require actual cloud node pools.
+apiVersion: v1
+kind: Pod
+metadata: {name: spot-placement-example, namespace: lab6}
+spec:
+  restartPolicy: Never
+  nodeSelector: {capacity-type: spot}
+  tolerations:
+    - {key: capacity-type, operator: Equal, value: spot, effect: NoSchedule}
+  containers:
+    - name: worker
+      image: lab6-runner:2
+      args: [--count, '1000', --rate, '500']
+      resources:
+        requests: {cpu: 100m, memory: 96Mi}
+        limits: {cpu: '1', memory: 256Mi}

@@ -1,0 +1,51 @@
+configmap/lab6-model-canary-files configured
+deployment.apps/lab6-model-stable unchanged
+service/lab6-model-stable unchanged
+deployment.apps/lab6-model-candidate unchanged
+service/lab6-model-candidate unchanged
+deployment.apps/lab6-model-router unchanged
+service/lab6-model-router unchanged
+deployment.apps/lab6-model-router restarted
+deployment "lab6-model-stable" successfully rolled out
+deployment "lab6-model-candidate" successfully rolled out
+Waiting for deployment "lab6-model-router" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "lab6-model-router" rollout to finish: 1 old replicas are pending termination...
+deployment "lab6-model-router" successfully rolled out
+{
+  "smoke_passed": true,
+  "scores": {
+    "stable": 0.0,
+    "candidate": 0.0
+  }
+}
+{
+  "requests": 100,
+  "versions": {
+    "stable": 95,
+    "candidate": 5
+  },
+  "score_range": [
+    0.0,
+    0.0
+  ],
+  "status": {
+    "weight_percent": 5,
+    "candidate_requests": 5,
+    "stable_requests": 95,
+    "rollbacks": 0
+  }
+}
+deployment.apps/lab6-model-candidate env updated
+Waiting for deployment "lab6-model-candidate" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "lab6-model-candidate" rollout to finish: 1 old replicas are pending termination...
+deployment "lab6-model-candidate" successfully rolled out
+{
+  "candidate_failure_fell_back_to_stable": true,
+  "status": {
+    "weight_percent": 0,
+    "candidate_requests": 6,
+    "stable_requests": 95,
+    "rollbacks": 1
+  },
+  "subsequent_stable_requests": 20
+}

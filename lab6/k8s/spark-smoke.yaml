@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: lab6-spark, namespace: lab6}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: lab6-spark-driver, namespace: lab6}
+rules:
+  - apiGroups: ['']
+    resources: [pods, services, configmaps]
+    verbs: [get, list, watch, create, delete, patch, update]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: lab6-spark-driver, namespace: lab6}
+subjects: [{kind: ServiceAccount, name: lab6-spark, namespace: lab6}]
+roleRef: {kind: Role, name: lab6-spark-driver, apiGroup: rbac.authorization.k8s.io}
+---
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata: {name: lab6-spark-pi, namespace: lab6}
+spec:
+  type: Python
+  pythonVersion: '3'
+  mode: cluster
+  image: lab5-spark:latest
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/examples/src/main/python/pi.py
+  arguments: ['10']
+  sparkVersion: '3.5.3'
+  restartPolicy: {type: Never}
+  driver:
+    cores: 1
+    memory: 512m
+    serviceAccount: lab6-spark
+  executor:
+    cores: 1
+    instances: 1
+    memory: 512m

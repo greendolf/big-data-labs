@@ -1,0 +1,15 @@
+82s         Warning   FailedScheduling            pod/pythonpi-58e1e9a257362968-exec-1                  0/1 nodes are available: 1 Insufficient memory. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+56s         Normal    Scheduled                   pod/pythonpi-58e1e9a257362968-exec-1                  Successfully assigned lab6/pythonpi-58e1e9a257362968-exec-1 to lab6-k3s
+51s         Normal    Scheduled                   pod/pythonpi-58e1e9a257362968-exec-2                  Successfully assigned lab6/pythonpi-58e1e9a257362968-exec-2 to lab6-k3s
+83s         Normal    SparkExecutorPending        sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-1] is pending
+57s         Normal    Started                     pod/pythonpi-58e1e9a257362968-exec-1                  Started container spark-kubernetes-executor
+57s         Normal    Pulled                      pod/pythonpi-58e1e9a257362968-exec-1                  Container image "lab5-spark:latest" already present on machine
+57s         Normal    Created                     pod/pythonpi-58e1e9a257362968-exec-1                  Created container spark-kubernetes-executor
+56s         Normal    SparkExecutorRunning        sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-1] is running
+52s         Normal    Started                     pod/pythonpi-58e1e9a257362968-exec-2                  Started container spark-kubernetes-executor
+52s         Normal    Created                     pod/pythonpi-58e1e9a257362968-exec-2                  Created container spark-kubernetes-executor
+52s         Normal    Pulled                      pod/pythonpi-58e1e9a257362968-exec-2                  Container image "lab5-spark:latest" already present on machine
+52s         Normal    SparkExecutorPending        sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-2] is pending
+51s         Normal    SparkExecutorRunning        sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-2] is running
+14s         Normal    SparkExecutorCompleted      sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-2] completed
+14s         Normal    SparkExecutorCompleted      sparkapplication/lab6-spark-dynamic-v2                Executor [pythonpi-58e1e9a257362968-exec-1] completed

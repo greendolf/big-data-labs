@@ -1,0 +1,59 @@
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"sparkoperator.k8s.io/v1beta2","kind":"SparkApplication","metadata":{"annotations":{},"name":"lab6-spark-screen","namespace":"lab6"},"spec":{"arguments":["5000"],"driver":{"cores":1,"memory":"512m","serviceAccount":"lab6-spark"},"executor":{"cores":1,"memory":"512m"},"image":"lab5-spark:latest","imagePullPolicy":"IfNotPresent","mainApplicationFile":"local:///opt/spark/examples/src/main/python/pi.py","mode":"cluster","pythonVersion":"3","restartPolicy":{"type":"Never"},"sparkConf":{"spark.driver.memoryOverhead":"128m","spark.dynamicAllocation.enabled":"true","spark.dynamicAllocation.executorIdleTimeout":"20s","spark.dynamicAllocation.initialExecutors":"1","spark.dynamicAllocation.maxExecutors":"2","spark.dynamicAllocation.minExecutors":"1","spark.dynamicAllocation.schedulerBacklogTimeout":"1s","spark.dynamicAllocation.shuffleTracking.enabled":"true","spark.dynamicAllocation.sustainedSchedulerBacklogTimeout":"1s","spark.executor.memoryOverhead":"128m"},"sparkVersion":"3.5.5","type":"Python"}}
+  creationTimestamp: "2026-12-09T07:03:43Z"
+  generation: 1
+  name: lab6-spark-screen
+  namespace: lab6
+  resourceVersion: "39255"
+  uid: cde1a0c7-7259-47d0-ae58-36cdfedca0a8
+spec:
+  arguments:
+  - "5000"
+  driver:
+    cores: 1
+    memory: 512m
+    serviceAccount: lab6-spark
+  executor:
+    cores: 1
+    memory: 512m
+  image: lab5-spark:latest
+  imagePullPolicy: IfNotPresent
+  mainApplicationFile: local:///opt/spark/examples/src/main/python/pi.py
+  mode: cluster
+  pythonVersion: "3"
+  restartPolicy:
+    type: Never
+  sparkConf:
+    spark.driver.memoryOverhead: 128m
+    spark.dynamicAllocation.enabled: "true"
+    spark.dynamicAllocation.executorIdleTimeout: 20s
+    spark.dynamicAllocation.initialExecutors: "1"
+    spark.dynamicAllocation.maxExecutors: "2"
+    spark.dynamicAllocation.minExecutors: "1"
+    spark.dynamicAllocation.schedulerBacklogTimeout: 1s
+    spark.dynamicAllocation.shuffleTracking.enabled: "true"
+    spark.dynamicAllocation.sustainedSchedulerBacklogTimeout: 1s
+    spark.executor.memoryOverhead: 128m
+  sparkVersion: 3.5.5
+  type: Python
+status:
+  applicationState:
+    state: COMPLETED
+  driverInfo:
+    podName: lab6-spark-screen-driver
+    webUIAddress: 10.43.200.242:4040
+    webUIPort: 4040
+    webUIServiceName: lab6-spark-screen-ui-svc
+  executionAttempts: 1
+  executorState:
+    pythonpi-b31beba2599da560-exec-1: COMPLETED
+    pythonpi-b31beba2599da560-exec-2: COMPLETED
+  lastSubmissionAttemptTime: "2026-12-09T07:03:43Z"
+  sparkApplicationId: spark-1766661901cb475b9022bae6659906db
+  submissionAttempts: 1
+  submissionID: dfdbe3c6-264a-4301-a60e-23371590e90f
+  terminationTime: "2026-12-09T07:06:23Z"

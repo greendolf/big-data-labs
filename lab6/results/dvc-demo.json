@@ -1,0 +1,7 @@
+{
+    "records":  100,
+    "sha256":  "92B48E1379B5D2B7BDB27C5BC3EB7EFD39BE69436B055231B42E4D9D5759ECA8",
+    "restored":  true,
+    "scope":  "local no-SCM DVC repo and local remote",
+    "dvc_version":  "3.67.1"
+}
