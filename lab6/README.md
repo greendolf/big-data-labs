@@ -16,11 +16,13 @@
 docker compose -f lab6/docker-compose.yml up --build -d
 ```
 
-Команда собирает вспомогательные образы, создаёт k3s в named volume, автоматически импортирует локальные Spark/Flink образы, устанавливает Flink Operator, Spark Operator и KEDA, разворачивает Redpanda, Redis, Flink job, отдельный модель-сервер, node-exporter, Headlamp UI, Prometheus, монитор и Grafana. Запуск и повторный запуск проверены на этом компьютере; отдельного лога установки на пустом volume в `results/` нет, поэтому чистая установка на другой машине не подтверждена. Для остановки `docker compose -f lab6/docker-compose.yml down`; named volumes сохраняются. Не добавляйте `-v`, если хотите оставить состояние.
+Команда собирает вспомогательные образы, создаёт k3s в named volume, автоматически импортирует локальные Spark/Flink образы, устанавливает Flink Operator, Spark Operator и KEDA, разворачивает Redpanda, Redis, Flink job, отдельный модель-сервер, node-exporter, Job генератора нагрузки, Headlamp UI, Prometheus, монитор и Grafana. Запуск и повторный запуск проверены на этом компьютере; отдельного лога установки на пустом volume в `results/` нет, поэтому чистая установка на другой машине не подтверждена. Для остановки `docker compose -f lab6/docker-compose.yml down`; named volumes сохраняются. Не добавляйте `-v`, если хотите оставить состояние.
 
 Локальные интерфейсы: Headlamp/Kubernetes — http://127.0.0.1:14466, Flink — http://127.0.0.1:18081, Grafana — http://127.0.0.1:13000, Prometheus — http://127.0.0.1:19090. Kubeconfig для внутреннего bootstrap хранится в named volume `lab6-runtime`; отдельный Windows bind mount не нужен.
 
 Для отдельного старого контейнерного сценария остаётся PowerShell-скрипт `lab6/start.ps1`; основной воспроизводимый запуск теперь выполняется Compose-командой выше.
+
+Генератор нагрузки — одноразовый Kubernetes Job `k8s/load-generator.yaml` на образе `lab6-runner:2`: bootstrap применяет его после того, как Flink перешёл в `RUNNING`. Job отправляет 2000 событий при 500 событий/с; последний прогон дал 2000/2000 результатов, p99 47 мс и эффективность 99,45% (`results/load-generator-job.json`). Это демонстрационный генератор, а не постоянный production-сервис нагрузки.
 
 Скрипт запуска устанавливает Spark Operator и KEDA и импортирует образ Spark; повторное выполнение проверено на существующем кластере. Их демонстрационные манифесты — `k8s/spark-smoke.yaml`, `k8s/spark-dynamic.yaml` и `k8s/keda-demo.yaml`. Spark dynamic allocation проверен с двумя параллельными исполнителями на вычислении π; из-за ограниченной памяти Flink временно приостанавливался. KEDA-демонстрация использует отдельный топик `lab6-scaling-probe-v2` с тремя партициями и накопленными сообщениями без сжатия. Тестовые потребители читают сообщения и фиксируют смещения; это не приложение Flink.
 

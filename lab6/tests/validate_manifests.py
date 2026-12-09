@@ -2,7 +2,7 @@
 from pathlib import Path
 import yaml
 root=Path(__file__).resolve().parents[1]
-files=['dependencies.yaml','flink-deployment.yaml','flink-optimized.yaml','benchmark.yaml','gpu-job.yaml','spark-smoke.yaml','spark-dynamic.yaml','spark-spot-profile.yaml','keda-demo.yaml','model-canary.yaml','headlamp.yaml']
+files=['dependencies.yaml','flink-deployment.yaml','flink-optimized.yaml','benchmark.yaml','gpu-job.yaml','spark-smoke.yaml','spark-dynamic.yaml','spark-spot-profile.yaml','keda-demo.yaml','model-canary.yaml','headlamp.yaml','load-generator.yaml']
 for filename in files:
  docs=list(yaml.safe_load_all((root/'k8s'/filename).read_text(encoding='utf-8-sig')))
  assert docs and all(isinstance(d,dict) and d.get('apiVersion') and d.get('kind') for d in docs), filename

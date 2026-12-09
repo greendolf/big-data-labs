@@ -70,6 +70,7 @@ kubectl apply -f lab6/k8s/headlamp.yaml
 kubectl -n lab6 rollout status deployment/headlamp --timeout=180s
 kubectl -n lab6 rollout status deployment/flink-kubernetes-operator --timeout=180s
 kubectl -n lab6 wait --for=jsonpath='{.status.jobStatus.state}'=RUNNING flinkdeployment/fraud-stream --timeout=300s
+kubectl apply -f lab6/k8s/load-generator.yaml
 
 redis_ip=$(kubectl -n lab6 get svc redis -o jsonpath='{.spec.clusterIP}')
 jm_ip=$(kubectl -n lab6 get svc flink-jm-metrics -o jsonpath='{.spec.clusterIP}')

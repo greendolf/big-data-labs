@@ -1,0 +1,14 @@
+{
+  "captured_utc": "2026-12-09T10:15:01.904974+00:00",
+  "job": "lab6-load-generator",
+  "image": "lab6-runner:2",
+  "kind": "one-shot Kubernetes Job",
+  "status": "Complete",
+  "count": 2000,
+  "rate_per_second": 500,
+  "unique_results": 2000,
+  "missing": 0,
+  "p99_ms": 47,
+  "timing_efficiency_percent": 99.4527,
+  "scope": "The job runs once after bootstrap waits for Flink RUNNING; it is a demo generator, not a continuous production load service."
+}

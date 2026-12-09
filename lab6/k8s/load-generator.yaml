@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lab6-load-generator
+  namespace: lab6
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load-generator
+          image: lab6-runner:2
+          imagePullPolicy: IfNotPresent
+          command: [python, /work/run.py]
+          args: [--count, "2000", --rate, "500", --timeout, "120"]
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
