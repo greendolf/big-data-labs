@@ -1,0 +1,6 @@
+{
+  "captured_utc": "2026-12-09T09:27:07.527687+00:00",
+  "cost_per_job_vcpu_seconds": 2.04,
+  "recent_results": 300,
+  "definition": "Requested vCPU-seconds (2 CPUs) over the current observation batch; a proxy, not a currency amount."
+}

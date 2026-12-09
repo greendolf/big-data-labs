@@ -1,0 +1,5 @@
+*
+!lab6/model-server/server.py
+!lab5/flink/models/fraud.onnx
+!lab5/flink/models/model_metrics.json
+!lab5/flink/models/replay.jsonl

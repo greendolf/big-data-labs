@@ -17,4 +17,7 @@ COPY lab6/compose/bootstrap.sh /workspace/lab6/compose/bootstrap.sh
 COPY lab6/k8s /workspace/lab6/k8s
 COPY lab6/runner/Dockerfile /workspace/lab6/runner/Dockerfile
 COPY lab6/runner/run.py /workspace/lab6/runner/run.py
+COPY lab6/model-server/Dockerfile /workspace/lab6/model-server/Dockerfile
+COPY lab6/model-server/Dockerfile.dockerignore /workspace/lab6/model-server/Dockerfile.dockerignore
+COPY lab6/model-server/server.py /workspace/lab6/model-server/server.py
 COPY lab6/monitoring/monitor.py /workspace/lab6/monitoring/monitor.py

@@ -1,0 +1,11 @@
+{
+  "captured_utc": "2026-12-09T09:27:07.527687+00:00",
+  "target": {
+    "job": "node-exporter",
+    "health": "up",
+    "last_error": ""
+  },
+  "node_memory_available_bytes": 1032011776.0,
+  "node_cpu_percent": 56.061,
+  "scope": "Metrics come from node-exporter in the shared Docker VM namespace; they describe the Docker Linux VM, not the Windows host."
+}

@@ -9,7 +9,7 @@ spec:
     spec:
       containers:
         - name: model
-          image: lab5-spark:latest
+          image: lab6-model-server:1
           imagePullPolicy: IfNotPresent
           command: [python3, /lab6/model_server.py]
           env: [{name: MODEL_VERSION, value: stable}]
@@ -37,7 +37,7 @@ spec:
     spec:
       containers:
         - name: model
-          image: lab5-spark:latest
+          image: lab6-model-server:1
           imagePullPolicy: IfNotPresent
           command: [python3, /lab6/model_server.py]
           env: [{name: MODEL_VERSION, value: candidate}, {name: FAIL_PREDICTION, value: 'false'}]

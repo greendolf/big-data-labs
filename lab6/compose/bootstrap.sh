@@ -27,6 +27,7 @@ ensure_image() {
   elif [[ "$build_kind" == flink ]]; then docker build -t "$host_image" lab5/flink
   elif [[ "$build_kind" == spark ]]; then docker build -t "$host_image" lab5
   elif [[ "$build_kind" == runner ]]; then docker build -f lab6/runner/Dockerfile -t "$host_image" .
+  elif [[ "$build_kind" == model ]]; then docker build -f lab6/model-server/Dockerfile -t "$host_image" .
   else docker pull "$host_image"; fi
   if ! docker exec lab6-k3s ctr --address /run/k3s/containerd/containerd.sock -n k8s.io images list -q | grep -Fxq "$nested_image"; then
     docker image save "$host_image" | docker exec -i lab6-k3s ctr --address /run/k3s/containerd/containerd.sock -n k8s.io images import --all-platforms -
@@ -36,6 +37,7 @@ ensure_image() {
 ensure_image lab5-flink:latest docker.io/library/lab5-flink:latest flink
 ensure_image lab5-spark:latest docker.io/library/lab5-spark:latest spark
 ensure_image lab6-runner:2 docker.io/library/lab6-runner:2 runner
+ensure_image lab6-model-server:1 docker.io/library/lab6-model-server:1 model
 
 helm_bin=/usr/bin/helm
 mkdir -p /runtime/helm-config /runtime/helm-cache /runtime/helm-data
@@ -85,6 +87,8 @@ scrape_configs:
     static_configs: [{targets: ['$tm_ip:9250']}]
   - job_name: lab6-monitor
     static_configs: [{targets: ['127.0.0.1:8000']}]
+  - job_name: node-exporter
+    static_configs: [{targets: ['127.0.0.1:9100']}]
 EOF
 
 echo 'Lab 6 is ready: Flink http://127.0.0.1:18081, Headlamp http://127.0.0.1:14466, Grafana http://127.0.0.1:13000, Prometheus http://127.0.0.1:19090.'

@@ -21,3 +21,4 @@ jobs:
       - run: python lab6/tests/check_requirements.py
       - run: docker build -f lab6/runner/Dockerfile -t lab6-runner:ci .
       - run: docker run --rm lab6-runner:ci --help
+      - run: docker build -f lab6/model-server/Dockerfile -t lab6-model-server:ci .

@@ -79,6 +79,30 @@ services:
       - lab6-runtime:/runtime:ro
     restart: unless-stopped
 
+  model-server:
+    image: lab6-model-server:1
+    container_name: lab6-model-server
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    environment:
+      MODEL_VERSION: stable
+    ports:
+      - 127.0.0.1:18080:8080
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: lab6-node-exporter
+    network_mode: service:k3s
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    restart: unless-stopped
+
   prometheus:
     image: lab6-prometheus:latest
     build:

@@ -1,0 +1,21 @@
+{
+  "captured_utc": "2026-12-09T09:22:51.104809+00:00",
+  "model_server": {
+    "baseline_image": "lab5-spark:latest",
+    "baseline_bytes": 2371395049,
+    "optimized_image": "lab6-model-server:1",
+    "optimized_bytes": 371021818,
+    "reduction_percent": 84.35,
+    "ratio": 6.39,
+    "note": "Baseline is the Lab 5 Spark image used as the canary model-server base; the optimized image is a python:3.12-slim image with onnxruntime and the ONNX model only."
+  },
+  "redis": {
+    "baseline_image": "redis:7.4",
+    "baseline_bytes": 167298282,
+    "optimized_image": "redis:7.4-alpine",
+    "optimized_bytes": 57976413,
+    "reduction_percent": 65.35,
+    "note": "Redis already runs alpine in the stand; this records the measured difference rather than claiming a new build."
+  },
+  "scope": "Image sizes measured locally with docker image inspect on this machine; sizes are compressed image bytes, not runtime memory."
+}

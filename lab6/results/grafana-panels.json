@@ -1,0 +1,9 @@
+{
+  "captured_utc": "2026-12-09T09:27:07.527687+00:00",
+  "panel_count": 11,
+  "new_panels": [
+    "CPU узла (cgroup Docker VM), %",
+    "Доступная память узла, байт",
+    "Cost proxy: vCPU-секунды на окно (не деньги)"
+  ]
+}
