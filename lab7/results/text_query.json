@@ -1,0 +1,26 @@
+[
+  {
+    "query":"a photo of a shoe",
+    "expected":"Footwear",
+    "precision_at_10":1.0,
+    "top_labels":"Footwear, Footwear, Footwear, Footwear, Footwear, Footwear, Footwear, Footwear, Footwear, Footwear"
+  },
+  {
+    "query":"a photo of a handbag",
+    "expected":"Accessories",
+    "precision_at_10":1.0,
+    "top_labels":"Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories"
+  },
+  {
+    "query":"a photo of a t-shirt",
+    "expected":"Apparel",
+    "precision_at_10":1.0,
+    "top_labels":"Apparel, Apparel, Apparel, Apparel, Apparel, Apparel, Apparel, Apparel, Apparel, Apparel"
+  },
+  {
+    "query":"a photo of sunglasses",
+    "expected":"Accessories",
+    "precision_at_10":1.0,
+    "top_labels":"Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories, Accessories"
+  }
+]

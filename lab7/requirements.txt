@@ -1,0 +1,13 @@
+datasets==5.0.1
+torch==2.14.0
+open_clip_torch==3.3.0
+lancedb==0.38.0
+lightgbm==4.7.0
+scikit-learn==1.10.0
+pandas==2.3.3
+pyarrow==21.0.0
+matplotlib==3.11.2
+Pillow==12.3.0
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1

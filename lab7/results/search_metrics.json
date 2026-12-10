@@ -1,0 +1,9 @@
+{
+  "queries": 60,
+  "precision_filter_mean": 0.6267,
+  "precision_all_mean": 0.7567,
+  "recall_filter_mean": 1.0,
+  "recall_all_mean": 1.0,
+  "latency_filter_median_ms": 24.05,
+  "latency_all_median_ms": 20.61
+}
