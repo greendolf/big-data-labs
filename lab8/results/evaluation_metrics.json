@@ -1,0 +1,42 @@
+{
+  "baseline_real_train_test": {
+    "roc_auc": 0.8678851110383148,
+    "accuracy": 0.789,
+    "f1": 0.634315424610052,
+    "n_train": 4000,
+    "n_test": 1000,
+    "positive_rate_train": 0.20275,
+    "positive_rate_test": 0.203
+  },
+  "tstr_synthetic_train_real_test": {
+    "roc_auc": 0.7939749429819953,
+    "accuracy": 0.771,
+    "f1": 0.4853932584269663,
+    "n_train": 4000,
+    "n_test": 1000,
+    "positive_rate_train": 0.20425,
+    "positive_rate_test": 0.203
+  },
+  "utility_ratio_vs_baseline": 0.9148387648131269,
+  "accuracy_ratio_vs_baseline": 0.9771863117870723,
+  "f1_ratio_vs_baseline": 0.765223798121201,
+  "fidelity_students_overall": 0.94845,
+  "fidelity_multitable_overall": 0.9037487975929202,
+  "dcr_nndr": {
+    "dcr_median": 2.3794663676661942,
+    "dcr_p05": 1.7699249580964331,
+    "nndr_median": 0.9473931706380481,
+    "nndr_below_0_1_share": 0.0,
+    "n_synthetic": 4000,
+    "n_real_reference": 4000
+  },
+  "positive_rate_real": 0.20275,
+  "positive_rate_synthetic": 0.20425,
+  "gates": {
+    "tstr_at_least_90_percent_of_baseline": true,
+    "positive_rate_gap_le_5pp": true,
+    "no_residual_pii": true,
+    "k_after_at_least_5": true
+  },
+  "privacy_attacks": "Anonymeter 1.1.0 / membership inference are optional heavy extensions; see README."
+}

@@ -1,0 +1,21 @@
+{
+  "comparison": [
+    {
+      "epsilon": 1.0,
+      "delta": 1e-05,
+      "accountant": "Opacus RDP",
+      "roc_auc": 0.875685297698883,
+      "accuracy": 0.795,
+      "final_epsilon": 0.9901631252440222
+    },
+    {
+      "epsilon": 5.0,
+      "delta": 1e-05,
+      "accountant": "Opacus RDP",
+      "roc_auc": 0.8816250594903301,
+      "accuracy": 0.797,
+      "final_epsilon": 4.990343114158894
+    }
+  ],
+  "note": "DP model is trained on real mock data; compare its utility to the synthetic-data TSTR result."
+}

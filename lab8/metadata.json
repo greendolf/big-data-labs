@@ -1,0 +1,68 @@
+{
+  "tables": {
+    "students": {
+      "primary_key": "pseudonym",
+      "columns": {
+        "pseudonym": {"sdtype": "id"},
+        "birth_year": {"sdtype": "numerical"},
+        "region": {"sdtype": "categorical"},
+        "program": {"sdtype": "categorical"},
+        "enroll_year": {"sdtype": "numerical"},
+        "status": {"sdtype": "categorical"}
+      }
+    },
+    "enrollments": {
+      "columns": {
+        "pseudonym": {"sdtype": "id"},
+        "course_id": {"sdtype": "categorical"},
+        "semester": {"sdtype": "numerical"},
+        "grade": {"sdtype": "categorical"},
+        "attempt": {"sdtype": "numerical"}
+      }
+    },
+    "debts": {
+      "columns": {
+        "pseudonym": {"sdtype": "id"},
+        "course_id": {"sdtype": "categorical"},
+        "debt_type": {"sdtype": "categorical"},
+        "since_semester": {"sdtype": "numerical"}
+      }
+    },
+    "finance": {
+      "columns": {
+        "pseudonym": {"sdtype": "id"},
+        "scholarship": {"sdtype": "categorical"},
+        "paid": {"sdtype": "boolean"},
+        "debt_range": {"sdtype": "categorical"}
+      }
+    },
+    "teachers": {
+      "primary_key": "pseudonym",
+      "columns": {
+        "pseudonym": {"sdtype": "id"},
+        "department": {"sdtype": "categorical"},
+        "degree": {"sdtype": "categorical"}
+      }
+    }
+  },
+  "relationships": [
+    {
+      "parent_table_name": "students",
+      "parent_primary_key": "pseudonym",
+      "child_table_name": "enrollments",
+      "child_foreign_key": "pseudonym"
+    },
+    {
+      "parent_table_name": "students",
+      "parent_primary_key": "pseudonym",
+      "child_table_name": "debts",
+      "child_foreign_key": "pseudonym"
+    },
+    {
+      "parent_table_name": "students",
+      "parent_primary_key": "pseudonym",
+      "child_table_name": "finance",
+      "child_foreign_key": "pseudonym"
+    }
+  ]
+}

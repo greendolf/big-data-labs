@@ -1,0 +1,21 @@
+{
+  "tables": {
+    "students_raw": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 30000,
+      "fp": 0,
+      "fn": 0,
+      "residual_pii_values": 0
+    },
+    "teachers_raw": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 600,
+      "fp": 0,
+      "fn": 0,
+      "residual_pii_values": 0
+    }
+  },
+  "note": "Regex-first detector; Presidio is optional and may add RU entities when installed."
+}

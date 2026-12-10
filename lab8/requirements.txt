@@ -1,0 +1,16 @@
+faker==40.69.0
+pandas==2.3.3
+numpy==1.26.4
+scikit-learn==1.10.0
+lightgbm==4.7.0
+matplotlib==3.11.2
+pyyaml==6.0.3
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1
+presidio-analyzer==2.2.364
+sdv==1.38.3
+sdmetrics==0.31.0
+anonymeter==1.1.0
+torch==2.14.0
+opacus==1.6.0

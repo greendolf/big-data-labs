@@ -1,0 +1,61 @@
+{
+  "qi_raw": [
+    "birth_year",
+    "region",
+    "program",
+    "enroll_year"
+  ],
+  "qi_generalized": [
+    "birth_year_bin",
+    "region_group",
+    "program",
+    "enroll_year"
+  ],
+  "raw": {
+    "k_min": 1,
+    "combos_le_2": 3982,
+    "singletons": 3419,
+    "n_combos": 4125,
+    "k_pycanon": 1
+  },
+  "after": {
+    "k_min": 8,
+    "combos_le_2": 0,
+    "singletons": 0,
+    "n_combos": 108,
+    "k_pycanon": 8
+  },
+  "information_loss": 0.9738181818181818,
+  "curve": [
+    {
+      "birth_bin_width": 1,
+      "k": 6,
+      "n_combos": 288,
+      "information_loss": 0.9301818181818182
+    },
+    {
+      "birth_bin_width": 2,
+      "k": 21,
+      "n_combos": 144,
+      "information_loss": 0.9650909090909091
+    },
+    {
+      "birth_bin_width": 3,
+      "k": 25,
+      "n_combos": 108,
+      "information_loss": 0.9738181818181818
+    },
+    {
+      "birth_bin_width": 5,
+      "k": 8,
+      "n_combos": 108,
+      "information_loss": 0.9738181818181818
+    },
+    {
+      "birth_bin_width": 10,
+      "k": 23,
+      "n_combos": 72,
+      "information_loss": 0.9825454545454545
+    }
+  ]
+}

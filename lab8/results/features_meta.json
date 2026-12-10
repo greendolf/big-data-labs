@@ -1,0 +1,26 @@
+{
+  "rows": 5000,
+  "target": "at_risk (status == 'в зоне риска')",
+  "positive_rate": 0.2028,
+  "numeric": [
+    "birth_year",
+    "enroll_year",
+    "age_at_enroll",
+    "n_enrollments",
+    "n_attempts",
+    "failed_attempts",
+    "avg_grade",
+    "max_semester",
+    "n_debts",
+    "has_debt",
+    "academic_debts",
+    "financial_debts",
+    "paid"
+  ],
+  "categorical": [
+    "region",
+    "program",
+    "scholarship",
+    "debt_range"
+  ]
+}

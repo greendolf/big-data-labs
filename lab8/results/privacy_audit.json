@@ -1,0 +1,62 @@
+{
+  "anonymeter": {
+    "singling_out": {
+      "risk": {
+        "value": 0.01249314254866716,
+        "ci": [
+          0.0,
+          0.025764839381232155
+        ]
+      },
+      "baseline": {
+        "value": 0.017705429464314387,
+        "ci": [
+          0.006797789790843488,
+          0.028613069137785288
+        ]
+      }
+    },
+    "linkability": {
+      "risk": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.005411853750198381
+        ]
+      },
+      "baseline": {
+        "value": 0.0038121702307761206,
+        "ci": [
+          4.336808689942018e-19,
+          0.007624340461552241
+        ]
+      }
+    },
+    "inference_status": {
+      "risk": {
+        "value": 0.03820496017264076,
+        "ci": [
+          0.0,
+          0.14340638624498322
+        ]
+      },
+      "baseline": {
+        "value": 0.04549194793139093,
+        "ci": [
+          0.027632310108451703,
+          0.06335158575433016
+        ]
+      }
+    },
+    "n_attacks": 500
+  },
+  "membership_inference": {
+    "method": "distance-to-nearest-synthetic membership proxy",
+    "threshold": 2.3334238027118244,
+    "train_member_rate": 0.5,
+    "control_member_rate": 0.48,
+    "advantage": 0.020000000000000018,
+    "membership_inference_risk": "higher than control"
+  },
+  "note": "Control records are held out from generator training; risks compare attack vs baseline/control."
+}

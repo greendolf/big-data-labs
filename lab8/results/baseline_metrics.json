@@ -1,0 +1,11 @@
+{
+  "baseline_real_train_test": {
+    "roc_auc": 0.8678851110383148,
+    "accuracy": 0.789,
+    "f1": 0.634315424610052,
+    "n_train": 4000,
+    "n_test": 1000,
+    "positive_rate_train": 0.20275,
+    "positive_rate_test": 0.203
+  }
+}

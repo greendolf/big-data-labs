@@ -1,0 +1,19 @@
+{
+  "generator": "SDV HMASynthesizer 1.38.3",
+  "license": "BSL 1.1 (not OSI)",
+  "scale": 1.0,
+  "seed": 42,
+  "control_fraction": 0.2,
+  "train_students": 4000,
+  "control_students": 1000,
+  "synthetic_tables": {
+    "students": 4000,
+    "enrollments": 15959,
+    "finance": 4000,
+    "debts": 2380,
+    "teachers": 160
+  },
+  "synthetic_features": 4000,
+  "control_features": 1000,
+  "positive_rate_synthetic": 0.20425
+}
